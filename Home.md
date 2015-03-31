@@ -14,22 +14,22 @@ The result is an extremely convenient way to develop pipelines that can be easil
 
 ##Feature highlights
 Data security 
--encrypted data transmission
--encrypted data storage
--user access management
+* encrypted data transmission
+* encrypted data storage
+* user access management
 
 Traceability
--access logging
--analysis logs
--data provenance tracking
+* access logging
+* analysis logs
+* data provenance tracking
 
 Repeatability
--enforces consistency of processing environment and installed apps
--version management
+* enforces consistency of processing environment and installed apps
+* version management
 
 Portability/configurability
--processing may be configured as local, cloud, or job scheduler
--storage may be configured as local or cloud
--backend web server may be run locally or remotely, including cloud
--database may be MySQL or SQLite and can be local or remote, including cloud solutions
--the same pipeline can can be run on any of the above without modification, by changing the configuration
+* processing may be configured as local, cloud, or job scheduler
+* storage may be configured as local or cloud
+* backend web server may be run locally or remotely, including cloud
+* database may be MySQL or SQLite and can be local or remote, including cloud solutions
+* the same pipeline can can be run on any of the above without modification, by changing the configuration
