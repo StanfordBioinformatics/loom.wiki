@@ -33,3 +33,46 @@
     export RACK_ENV=development # For testing only! Not safe for production
     xppf/server/manage.py syncdb
     xppf/bin/testsrunall
+
+## nginx web server
+Loosely following this guide:
+
+http://epicserve-docs.readthedocs.org/en/latest/django/ubuntu-server-django-guide.html
+
+After installing xppf, start it (on gunicorn) like this:
+
+    cd /usr/local/lib/xppf/xppf/bin
+    ./xppfserver start
+
+Through the Azure user portal, enable the HTTP endpoint on the VM (HTTP, port 80, TCP protocol).
+
+Then set up nginx:
+
+    sudo aptitude install nginx
+
+Edit this file as follows:
+
+    /etc/nginx/sites-available/xppf.conf:
+
+    server {
+        listen       80;
+        server_name  localhost;
+        access_log   /var/log/nginx/xppf.access.log;
+        error_log    /var/log/nginx/xppf.error.log;
+    
+        location  / {
+            proxy_pass            http://127.0.0.1:8000/;
+            proxy_redirect        off;
+            proxy_set_header      Host             $host;
+            proxy_set_header      X-Real-IP        $remote_addr;
+            proxy_set_header      X-Forwarded-For  $proxy_add_x_forwarded_for;
+            client_max_body_size  10m;
+        }
+    }    
+
+Enable the site:
+
+    cd /etc/nginx/sites-enabled/
+    sudo unlink default
+    sudo ln -s ../sites-available/xppf.conf
+    sudo /etc/init.d/nginx restart
