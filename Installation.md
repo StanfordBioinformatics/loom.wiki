@@ -1,4 +1,19 @@
-# Installation instructions
+# Installation instructions   
+## System-wide installation (not recommended)
+    git clone https://github.com/StanfordBioinformatics/xppf.git
+    pip install -r xppf/requirements.txt # may require sudo
+
+## Using virtualenv (recommended)
+    mkdir xppf
+    cd xppf
+    virtualenv --no-site-packages env
+    source env/bin/activate
+    git clone https://github.com/StanfordBioinformatics/xppf.git
+    pip install -r xppf/requirements.txt
+
+## To test installation, run tests
+    xppf/bin/testsrunall
+
 ## Ubuntu setup of xppf
     bash
     wget --no-check-certificate https://pypi.python.org/packages/source/s/setuptools/setuptools-1.4.2.tar.gz
@@ -17,19 +32,4 @@
     pip install -r xppf/requirements.txt
     export RACK_ENV=development # For testing only! Not safe for production
     xppf/server/manage.py syncdb
-    xppf/bin/testsrunall
-    
-## System-wide installation (not recommended)
-    git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/requirements.txt # may require sudo
-
-## Using virtualenv (recommended)
-    mkdir xppf
-    cd xppf
-    virtualenv --no-site-packages env
-    source env/bin/activate
-    git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/requirements.txt
-
-## To test installation, run tests
     xppf/bin/testsrunall
