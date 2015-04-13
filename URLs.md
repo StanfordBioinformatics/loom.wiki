@@ -1,8 +1,8 @@
 This is a description of all URLs, the methods they route to, and the expected action.
 
-HTTP Verb | Path | View method | Used for
---------- | ---- | ----------- | --------
-GET | /status | controls.views.status | Verify server is running
-POST | /analyses | analysis.views.analysis.create | Create a new analysis
-GET | /analyses | analysis.views.analysis.index | Show all analyses. Accepts param ?status=ready
-UPDATE | /analyses/$id | analysis.views.analysis.update | Update analysis. (used to set status=done)
+HTTP Verb |Path|View method|Used for|Example by curl
+----|----|----|----|----
+GET  | /status|controls.views.status | Verify server is running | curl http://localhost:8000/status
+POST | /analyses|analysis.views.analysis.create | Create a new analysis | curl -X POST -H "Content-type: application/json"|-d@pipeline_in_jsonformat.jsonhttp://localhost:8000/analyses
+GET | /analyses | analysis.views.analysis.index | Show all analyses .| 1. post the server with empty msg, return all the analyses in todo list; 2. post the server with json '{"analysis_id":"the id here"}', return with the analysis details as requested.	curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses [-d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290"}']
+GET|/analyses/$id|analysis.views.analysis.update|Update analysis. (used to set status=done) | 1. update the running status: curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses/657a0018-dfba-11e4-b88b-00155de4e290 -d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290", "status":"0"}' code for status 0:new, 1:running, 2:done <br>2. update the running server info: curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses/657a0018-dfba-11e4-b88b-00155de4e290 -d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290", "server":"localhost"}' <br>3. Update the start/end time: curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses/657a0018-dfba-11e4-b88b-00155de4e290 -d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290", "starttime":"", "endtime":""}' <br>4. Update the resources: curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses/657a0018-dfba-11e4-b88b-00155de4e290 -d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290", "ramusage":"0", "coreusage":"1"}' <br>5. update how many retries of this analysis: curl -X GET -H "Content-type: application/json" http://localhost:8000/analyses/657a0018-dfba-11e4-b88b-00155de4e290 -d '{"analysis_id":"657a0018-dfba-11e4-b88b-00155de4e290", "retires":"10"}'
