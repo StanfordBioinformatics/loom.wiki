@@ -27,9 +27,14 @@ Repeatability
 * enforces consistency of processing environment and installed apps
 * version management
 
-Portability/configurability
+Flexibility
 * processing may be configured as local, cloud, or job scheduler
 * storage may be configured as local or cloud
 * backend web server may be run locally or remotely, including cloud
 * database may be MySQL or SQLite and can be local or remote, including cloud solutions
-* the same pipeline can can be run on any of the above without modification, by changing the configuration
+* the same pipeline can can be run on any of the above without modification, simply by changing the configuration
+
+Portability
+* runs on Docker containers, which allow platform-agnostic pipeline execution
+* supports cloud platforms for ease of deployment
+* database import and export functions simplify migration
