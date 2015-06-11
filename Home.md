@@ -12,7 +12,7 @@ Runtime environment management is fully automated and reproducible, requiring no
 
 The result is an extremely convenient way to develop pipelines that can be easily moved or shared, and that generate data in such a way that it can be easily tracked, queried, and shared.
 
-##Planned feature highlights
+##Planned feature highlights:
 Data security 
 * encrypted data transmission
 * encrypted data storage
