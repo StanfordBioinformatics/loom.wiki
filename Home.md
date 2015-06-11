@@ -1,4 +1,4 @@
-#Welcome to the XPPF wiki!
+#Welcome to the XPPF Wiki!
 This is a place for the development team to document XPPF while it is under development. Feel free to use this as scratch space for half-baked ideas.
 
 #What is XPPF?
@@ -12,7 +12,7 @@ Runtime environment management is fully automated and reproducible, requiring no
 
 The result is an extremely convenient way to develop pipelines that can be easily moved or shared, and that generate data in such a way that it can be easily tracked, queried, and shared.
 
-##Feature highlights
+##Planned feature highlights
 Data security 
 * encrypted data transmission
 * encrypted data storage
