@@ -1,4 +1,4 @@
-Note: this page describes proof-of-concept server URLs and will need to be updated.
+**Note: this page describes proof-of-concept server URLs and will need to be updated for the next iteration.**
 
 This is a description of all URLs, the methods they route to, and the expected action.
 
