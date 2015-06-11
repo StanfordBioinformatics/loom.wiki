@@ -1,14 +1,3 @@
-#### Analysis records as a JSON document store (MongoDB)
-
-Advantages:
-
-- No database migrations. Reduced complexity/effort, and reduced risk of corrupting old records
-
-Caution:
-
-- Other packages (auth, celery) use standard django ORM. Need to verify that this is compatible with MongoDB
-- Need to dockerize the MongoDB server to make this portable
-
 #### Iterators
 
 Case 1: We know a list of strings in advance (chr1, chr2, ...), and want a segment of the pipeline to run for each string before merging one output.
@@ -99,6 +88,15 @@ Will need to store information about the following:
 - **In-progress jobs:** Tracking job execution status is prerequisite to breaking analyses into separate sessions that can be distributed over multiple workers for parallelization.
 
 - **Workers and their status:** Occasionally failures occur, and the system must be capable of detecting and resolving these failures or else regular manual intervention will be required to keep the system running. The database is designed to track each worker and its behavior over time, to detect when a given worker has failed in order to trigger a restart of that worker.
+
+- **Analysis records as a JSON document store (MongoDB):**
+
+    Advantages:
+    - No database migrations. Reduced complexity/effort, and reduced risk of corrupting old records
+
+    Caution:
+    - Other packages (auth, celery) use standard django ORM. Need to verify that this is compatible with MongoDB
+    - Need to dockerize the MongoDB server to make this portable
 
 #### Other features under discussion:
 - Key management
