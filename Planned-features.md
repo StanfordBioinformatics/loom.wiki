@@ -76,6 +76,9 @@ The worker is designed to pull a ready job from the server and perform the speci
 - **Job queue:**
 A queue is populated with sessions that are ready to run (all prerequisites are met), so that workers can pull jobs from this queue.
 
+- **Elastic scaling of worker pool**
+To handle bursty workloads cost-effectively.
+
 #### Databases
 Will need to store information about the following:
 
@@ -99,14 +102,12 @@ Will need to store information about the following:
     - Need to dockerize the MongoDB server to make this portable
 
 #### Other features under discussion:
-- Key management
+- Authentication
+- Key management (SSL and data encryption)
+- Support for separate development, staging, and production environments
 - User roles and access permissions
 - Input file validation
 - Logging
-- Worker orchestration
-- Worker resource management
 - Multi-server support (data transfers, shared results)
-- Python API for creating pipelines from scripts
-- Block diagram editor for creating pipelines graphically
 - Portable (dockerized) deployment of server
 - Caching of input files by workers
