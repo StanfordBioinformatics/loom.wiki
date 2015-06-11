@@ -1,3 +1,5 @@
+Note: this page describes proof-of-concept server URLs and will need to be updated.
+
 This is a description of all URLs, the methods they route to, and the expected action.
 
 HTTP Verb |Path|View method|Used for|Example by curl
