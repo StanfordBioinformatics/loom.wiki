@@ -22,4 +22,4 @@ Here is a diagram representing a Step, which specifies the command to run, the e
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.svg)
 
-[https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.svg](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.svg)
+[https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.png](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.png)
