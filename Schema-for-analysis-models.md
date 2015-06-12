@@ -18,8 +18,14 @@ An AnalysisDescription object will be made with Immutable Objects, as this guara
 
 ImmutableObjects must be fully defined when they are first created. No later edits are allowed. You cannot, for example, create an AnalysisDescription and then add Steps to it. The Steps must exist first if the AnalysisDescription is to contain a pointer to the Steps. So our database schema has to provide for objects to be built from the inside out.
 
-Here is a diagram representing a Step, which specifies the command to run, the environment, and ports for input and output, but does not have input data assigned.
+Here is the class diagram for a StepDefinition, which specifies the command to run, the environment, and ports for input and output, but does not have input data assigned.
 
-![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.svg)
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.png)
 
-[https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.png](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_StepDefinition.png)
+An AnalysisDefinition assigns inputs to the ports of a StepDefinition, which completes the definition of analysis to be run for that step.
+
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_AnalysisDefinition.png)
+
+However, an input DataObjects does not have to be a file. It can also be a FileRecipe, which is the set of instructions for generating a file by executing an Analysis and selecting the result from one of its OutputPorts. In this way, an AnalysisDefinition may describe an analysis that comprises may Steps.
+
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_FileRecipe.png)
