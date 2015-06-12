@@ -38,4 +38,34 @@ The AnalysisRequest contains one or more AnalysisDefinitions. For each AnalysisD
 
 # Analysis Result
 ## Requirements
+* Results for a given analysis request can be reported back to the requester
+* Results for any given analysis step can be re-used, should the same analysis be requested at a later time
+* It should be possible to recover the complete history of every results file, such that the same analysis that originally produced it can be rerun
+
 ## Design
+At first glance, it is tempting to link each FileRecipe with the File produced from that analysis run. However, this is problematic because when a FileRecipe points to an AnalysisDefinition with many nested steps, many combinations of FileRecipes can express the same analysis. For example, given these analysis steps:
+
+    file1 + analysis1 => file2
+    file2 + analysis2 => file3
+
+There are two recipes for file 3:
+
+    file3 = file2 + analysis2
+    file3 = file1 + (analysis1 + analysis2)
+
+With more complex workflows, the number of permutations grows, and complexity becomes unmanageable when you consider the possibility of running further analyses later on this results.
+
+This leaves us with the solution of recording a result only for each step and its file (not file recipe) inputs. We also introduce the AnalysisRunInputBinding which is like the InputBinding introduced earlier except it links only to Files, not to FileRecipes.
+
+# Analysis Run
+# Requirements
+* It must be possible to track the state of an analysis task, for instance whether it has been sent to the job scheduler or whether it has been finished.
+* An analysis run can be updated (cannot be immutable)
+* An immutable record of the analysis run must be created once the run is completed
+* An analysis run should only contain the analysis for a single step, for reasons similar to the discussion under AnalysisResult
+
+# Design
+An AnalysisRun object is created once processing begins for a particular analysis step. AnalysisRun is mutable. When analysis finishes, information is transferred to an AnalysisRunRecord, which is immutable. At that point all the information in the AnalysisRun is redundant, and it will not be referenced again.
+
+# File Location
+# File Import
