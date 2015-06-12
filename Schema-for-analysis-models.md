@@ -1,4 +1,4 @@
-These are design notes for database representations of analysis definition, analysis requests, and analysis records, along with related objects.
+These are design notes for database representations of analysis definition, analysis requests, analysis results, analysis runs, and related objects.
 
 # Analysis Definition
 ## Requirements
@@ -27,3 +27,15 @@ An AnalysisDefinition assigns inputs to the ports of a StepDefinition, which com
 However, an input DataObjects does not have to be a file. It can also be a FileRecipe, which is the set of instructions for generating a file by executing an Analysis and selecting the result from one of its OutputPorts. In this way, an AnalysisDefinition may describe an analysis that comprises may Steps.
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/diagrams/Class_Diagram_FileRecipe.png)
+
+# Analysis Request
+## Requirements
+* An analysis request includes one or more analysis definitions
+* Analysis request contains other information used at run-time which does not alter results, such as resource requests (RAM and cores).
+
+## Design
+The AnalysisRequest contains one or more AnalysisDefinitions. For each AnalysisDefinition, it contains 1 ResourceSet. Each AnalysisDefinition referenced by the AnalysisRequest may contain other AnalysisDefinitions as DataObjects linked via InputBindings. The AnalysisRequest contains 1 ResourceSet for each of the nested AnalysisDefinitions as well.
+
+# Analysis Result
+## Requirements
+## Design
