@@ -36,6 +36,8 @@ However, an input DataObject does not have to be a file. It can also be a FileRe
 ## Design
 The AnalysisRequest contains one or more AnalysisDefinitions. For each AnalysisDefinition, it contains 1 ResourceSet. Each AnalysisDefinition referenced by the AnalysisRequest may contain other AnalysisDefinitions as DataObjects linked via InputBindings. The AnalysisRequest contains 1 ResourceSet for each of the nested AnalysisDefinitions as well.
 
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_AnalysisRequest.jpg)
+
 # Analysis Result
 ## Requirements
 * Results for a given analysis request can be reported back to the requester
