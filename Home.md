@@ -8,12 +8,12 @@ It also provides a convenient means of exactly describing an analysis performed,
 
 Direct access to the storage system for inputs and outputs is not required to run an analysis. Rather, data and analyses are published through a web interface. This allows XPPF to handle access controls and access logging, useful for regulatory compliance and for reducing the chance of accidental data loss from human error. The analysis records track the provenance of each result, and built-in environment control and version management ensure reproducibility as long as the underlying applications are deterministic.
 
-Runtime environment management is fully automated and reproducible, requiring no intervention from the pipeline operator.
+Run-time environment management is fully automated and reproducible, requiring no intervention from the pipeline operator.
 
 The result is an extremely convenient way to develop pipelines that can be easily moved or shared, and that generate data in such a way that it can be easily tracked, queried, and shared.
 
 ## User stores
-For a full list of user stories to be supported, see the [User Stories wiki page](https://github.com/StanfordBioinformatics/xppf/wiki/User-stories)User Stories wiki page.
+For a full list of user stories to be supported, see the [User Stories wiki page](https://github.com/StanfordBioinformatics/xppf/wiki/User-stories).
 
 ## Planned feature highlights:
 Data security 
