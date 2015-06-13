@@ -4,6 +4,12 @@
     pip install -r xppf/requirements.txt # may require sudo
 
 ## Using virtualenv (recommended)
+### Requirements
+    python >= 2.7 < 3.x
+    pip # http://pip.readthedocs.org/en/latest/installing.html
+    virtualenv # use 'pip install virtualenv' to install
+
+### Installation steps
     mkdir xppf
     cd xppf
     virtualenv --no-site-packages env
