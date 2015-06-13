@@ -89,6 +89,6 @@ Note: The Subclass behavior of mutable and immutable objects comes into play her
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileLocation.jpg)
 
 # File Import
-File imports use a mutable object to track progress (FileImportRequest) and an immutable object after completion (FileImportRecord) similar to steps and analyses. A FileImportRequest must create the file before it is uploaded, which necessitates running a hash on the file prior to upload. The FileImportRequest may specify a target FileLocation, and that location will be assigned to the File after upload is complete.
+File imports use a mutable object to track progress (FileImportRequest) and an immutable object to permanently record the event after completion (FileImportRecord) similar to steps and analyses. A FileImportRequest must create the file before it is uploaded, which necessitates running a hash on the file prior to upload. The FileImportRequest may specify a target FileLocation, and that location will be assigned to the File after upload is complete.
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileImport.jpg)
