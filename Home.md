@@ -1,7 +1,7 @@
-#Welcome to the XPPF Wiki!
+# Welcome to the XPPF Wiki!
 This is a place for the development team to document XPPF while it is under development. Feel free to use this as scratch space for half-baked ideas.
 
-#What is XPPF?
+# What is XPPF?
 The eXtremely Portable Pipeline Framework (XPPF) is a platform for creating and running analysis pipelines that can be easily executed in a variety of environments (local, job scheduler, cloud), using a variety of types of persistent storage (cloud, local).
 
 It also provides a convenient means of exactly describing an analysis performed, the executables used, and the input files used, such that an analysis can be shared with others for review.
@@ -12,7 +12,10 @@ Runtime environment management is fully automated and reproducible, requiring no
 
 The result is an extremely convenient way to develop pipelines that can be easily moved or shared, and that generate data in such a way that it can be easily tracked, queried, and shared.
 
-##Planned feature highlights:
+## User stores
+For a full list of user stories to be supported, see the [User Stories wiki page](https://github.com/StanfordBioinformatics/xppf/wiki/User-stories)User Stories wiki page.
+
+## Planned feature highlights:
 Data security 
 * encrypted data transmission
 * encrypted data storage
