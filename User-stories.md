@@ -47,7 +47,7 @@ An organization wants to delegate the work of managing access permissions to a n
 #### Shareability
 - U7.1. A researcher wants to share a pipeline associated with published data to be easily executed by other researchers. He wants to send the pipeline by email.
 
-#### Non-redundancy
+#### Non-redundancy of computation
 - U8.1. A user submits an analysis that has been run before. XPPF returns the existing results to the user without triggering a re-run.
 - U8.2. A user wishes to force a rerun, even though her analysis has been executed before.
 - U8.3. Although XPPF has a record of results, it is unable to access the files because they have been removed or because access is restricted. XPPF regenerates the results.
