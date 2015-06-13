@@ -17,6 +17,9 @@
     git clone https://github.com/StanfordBioinformatics/xppf.git
     pip install -r xppf/requirements.txt
 
+### Development environment
+   export RACK_ENV=development
+
 ## To test installation, run tests
     xppf/bin/testsrunall
 
