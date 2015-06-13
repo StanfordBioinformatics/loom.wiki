@@ -1,4 +1,4 @@
-These are design notes for database representations of analysis definition, analysis requests, analysis results, analysis runs, and related objects. This page doesn't show every object attribute, but it lays out the overall structure of object relationships and explains why certain design decisions were made.
+These are design notes for database representations of analysis definitions, analysis requests, analysis results, analysis runs, and related objects. This page doesn't show every object attribute, but it lays out the overall structure of object relationships and explains why certain design decisions were made.
 
 # Analysis Definition
 ## Requirements
