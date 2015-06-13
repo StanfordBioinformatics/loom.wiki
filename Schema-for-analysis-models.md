@@ -73,9 +73,12 @@ This leaves us with the solution of recording a result only for each step and it
 # Design
 When processing begins for an AnalysisDefinition, a corresponding AnalysisRun object is created. AnalysisRun is mutable, and can have new StepRun objects assigned to it over time. A StepRun object is also mutable, and is created when execution begins for its corresponding StepDefinition.
  
-When the execution of that step is complete, information is transferred from the mutable StepRun to an immutable StepRunRecord. At that point all the information in the StepRun is redundant, queries should rely on the StepRunRecord instead. Similarly, when all steps for a given AnalysisDefinition are complete, information in the mutable AnalysisRun is copied to an immutable AnalysisRunRecord.
+When the execution of that step is complete, information is transferred from the mutable StepRun to an immutable StepRunRecord. At that point all the information in the StepRun is redundant, queries should rely on the StepRunRecord instead. 
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepRun.jpg)
+
+Similarly, when all steps for a given AnalysisDefinition are complete, information in the mutable AnalysisRun is copied to an immutable AnalysisRunRecord.
+
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_AnalysisRun.jpg)
 
 # File Location
