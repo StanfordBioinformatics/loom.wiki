@@ -17,10 +17,12 @@
     git clone https://github.com/StanfordBioinformatics/xppf.git
     pip install -r xppf/requirements.txt
 
+## XPPF configuration
 ### Development environment
-   export RACK_ENV=development
+* Set RACK_ENV=development in your bash initialization script.
 
-## To test installation, run tests
+## Tests
+To test installation, run tests
     xppf/bin/testsrunall
 
 ## Ubuntu setup of xppf
