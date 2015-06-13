@@ -57,9 +57,9 @@ There are two recipes for file 3:
     file3 = file2 + analysis2
     file3 = file1 + (analysis1 + analysis2)
 
-With more complex workflows, the number of permutations grows, and complexity becomes unmanageable when you consider the possibility of running further analyses later on this results.
+With more complex workflows, the number of permutations grows, and complexity becomes unmanageable when you consider the possibility of running analyses with previous results as inputs.
 
-This leaves us with the solution of recording a result only for each step and its file (not file recipe) inputs. We also introduce the AnalysisRunInputBinding which is like the InputBinding introduced earlier except it links only to Files, not to FileRecipes.
+This leaves us with the solution of recording a result only for each step and its file (not file recipe) inputs. We introduce the StepDefinition object, similar to AnalysisDefinition but accepting only Files as inputs, not FileRecipes. For this we introduce the StepDefinitionInputBinding, like InputBinding but allowing only File inputs. The StepResult object is much like a FileRecipe, but it links to the analysis and inputs for only a single step, and it links the resulting output file to the StepDefinition and OutputPort. Note that a StepDefinition will be linked by a separate StepResult for each file it produces.
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepResult.jpg)
 
