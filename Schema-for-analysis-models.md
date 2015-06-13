@@ -1,6 +1,6 @@
-These are design notes for database representations of analysis definitions, analysis requests, analysis results, analysis runs, and related objects. This page doesn't show every object attribute, but it lays out the overall structure of object relationships and explains why certain design decisions were made.
+These are design notes for database representations of analysis definitions, analysis requests, analysis results, analysis runs, file locations and imports, and related objects. This page doesn't show every object attribute, but it lays out the overall structure of object relationships and explains why certain design decisions were made.
 
-Note that all models here are implemented as subclasses of ImmutableModel and MutableModel. Immutability introduces some unique behaviors that have to be taken into account in our schema design (for example, 1-to-1 relationships are not possible, and objects cannot be updated after creation). For more on these classes, see the [README](https://github.com/StanfordBioinformatics/xppf/blob/master/server/immutable/README.md) for the immutable package.
+Note that all models here are implemented as subclasses of ImmutableModel and MutableModel. Immutability introduces some unique behaviors that have to be taken into account in our schema design (for example, 1-to-1 relationships are not possible, objects cannot be updated after creation, and ImmutableModels may only reference other ImmutableModels). For more on these classes, see the [README](https://github.com/StanfordBioinformatics/xppf/blob/master/server/immutable/README.md) for the immutable package.
 
 
 # Analysis Definition
@@ -9,19 +9,18 @@ Note that all models here are implemented as subclasses of ImmutableModel and Mu
 * Steps are arranged in a DAG to define which steps can be run in parallel or must be serial
 * Steps include a reproducible definition of the run-time environment (e.g. a Docker container image id)
 * Steps may have 0 or more inputs and one or more outputs
-* Input/output data types: currently files are supported. Others such as strings, numbers, booleans, arrays, and tuples may be added later
-* An analysis definition contains all information required for reproducibility, but excludes runtime instructions that do not change the results (e.g. RAM or other resource requests)
+* Minimally, files must be supported for input/output data types. Other types such as file arrays, strings, numbers, booleans, other array types, and tuples are not required for this iteration
+* An analysis definition contains all information required for reproducibility, but excludes run-time instructions that do not change the results (e.g. RAM or other resource requests)
 * Uniqueness of analysis definition. i.e. if two requests describe the same analysis, in the sense that they have the same inputs, commands, and environments, they should point to the same database object. This lets us avoid running duplicate analyses
 * Uniqueness of step definition. i.e. even if an analysis is unique, it may contain steps that are duplicates from other analyses, and these should point to the same database object
 * Platform agnostic. Analysis definition should contain no information that would constrain the analysis to one particular platform for execution
-* Analysis definitions are represented as immutable objects, such that they cannot be duplicated in the database
 
 ## Design
 An AnalysisDefinition object will extend ImmutableModel, as this guarantees that the same definition cannot be duplicated, and even if data is transferred between two servers it will be recognized as identical and assigned the same Primary Key. Since ImmutableModels can only contain other ImmutableModels, all objects referenced by AnalysisDefinition must also be Immutable.
 
-Here is the class diagram for an AnalysisDefinition, which specifies the command to run, the environment, and ports for input and output, but does not have input data assigned.
+Here is the class diagram for a StepTemplate, which specifies the command to run, the environment, and ports for input and output, but does not have input data assigned.
 
-![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepDefinition.jpg)
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepTemplate.jpg)
 
 An AnalysisDefinition assigns inputs to the ports of a StepTemplate, which completes the definition of analysis to be run for that step.
 
