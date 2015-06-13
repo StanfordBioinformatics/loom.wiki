@@ -68,13 +68,15 @@ This leaves us with the solution of recording a result only for each step and it
 * It must be possible to track the state of an analysis task, for instance whether it has been sent to the job scheduler or whether it has been finished.
 * An analysis run can be updated (cannot be immutable)
 * An immutable record of the analysis run must be created once the run is completed
-* An analysis run should only contain the analysis for a single step, for reasons similar to the discussion under AnalysisResult
+* Records of analysis performed should be at the granularity of single steps (StepDefinition) rather than multi-step analyses (AnalysisDefinition), for the reasons discussed above regarding AnalysisResults.
 
 # Design
-An AnalysisRun object is created once processing begins for a particular analysis step. AnalysisRun is mutable. When analysis finishes, information is transferred to an AnalysisRunRecord, which is immutable. At that point all the information in the AnalysisRun is redundant, and it will not be referenced again.
+When processing begins for an AnalysisDefinition, a corresponding AnalysisRun object is created. AnalysisRun is mutable, and can have new StepRun objects assigned to it over time. A StepRun object is also mutable, and is created when execution begins for its corresponding StepDefinition.
+ 
+When the execution of that step is complete, information is transferred from the mutable StepRun to an immutable StepRunRecord. At that point all the information in the StepRun is redundant, queries should rely on the StepRunRecord instead. Similarly, when all steps for a given AnalysisDefinition are complete, information in the mutable AnalysisRun is copied to an immutable AnalysisRunRecord.
 
-![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_AnalysisRun.jpg)
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepRun.jpg)
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_AnalysisRun.jpg)
 
 # File Location
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileLocation.jpg)
