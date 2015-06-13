@@ -1,5 +1,3 @@
-# User Stories
-
 Here we document the use cases that XPPF should support.
 
 #### Pipeline development
