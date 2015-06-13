@@ -1,5 +1,8 @@
 These are design notes for database representations of analysis definitions, analysis requests, analysis results, analysis runs, and related objects. This page doesn't show every object attribute, but it lays out the overall structure of object relationships and explains why certain design decisions were made.
 
+Note that all models here are implemented as subclasses of ImmutableModel and MutableModel. Immutability introduces some unique behaviors that have to be taken into account in our schema design. For more on these classes, see the [README](https://github.com/StanfordBioinformatics/xppf/blob/master/server/immutable/README.md) for the immutable package.
+
+
 # Analysis Definition
 ## Requirements
 * Analyses may contain 1 or more steps, without limit
