@@ -73,7 +73,7 @@ This leaves us with the solution of recording a result only for each step and it
 # Design
 When processing begins for an AnalysisDefinition, a corresponding AnalysisRun object is created. AnalysisRun is mutable, and can have new StepRun objects assigned to it over time. A StepRun object is also mutable, and is created when execution begins for its corresponding StepDefinition.
  
-When the execution of that step is complete, information is transferred from the mutable StepRun to an immutable StepRunRecord. At that point all the information in the StepRun is redundant, queries should rely on the StepRunRecord instead. 
+When the execution of that step is complete, information is transferred from the mutable StepRun to an immutable StepRunRecord. At that point all the information in the StepRun is redundant, queries should rely on the StepRunRecord instead.
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_StepRun.jpg)
 
@@ -82,7 +82,13 @@ Similarly, when all steps for a given AnalysisDefinition are complete, informati
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_AnalysisRun.jpg)
 
 # File Location
+Files are immutable and hence unique, but they may have many locations, and those locations may change. In principle, the file can retrieved from whichever location is most convenient to optimize for cost, run-time, etc. Locations may or may not be accessible from other servers, but definitions should always be globally unique to avoid ambiguity. E.g. there is no "local file location" object. Instead, we define the host name.
+
+Note: The Subclass behavior of mutable and immutable objects comes into play here. Since the class is not explicitly stated, it is important that subclasses have fields that are distinct from other subclasses, for deserialization performed during calls to create() or to update(). If two classes have identical fields, we can distinguish them by creating a field that identifies the class, e.g. {"google_storage": True, "bucket": "myBucket"} is distinguishable from {"s3": True, "bucket": "myBucket"}.
+
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileLocation.jpg)
 
 # File Import
+File imports use a mutable object to track progress (FileImportRequest) and an immutable object after completion (FileImportRecord) similar to steps and analyses. A FileImportRequest must create the file before it is uploaded, which necessitates running a hash on the file prior to upload. The FileImportRequest may specify a target FileLocation, and that location will be assigned to the File after upload is complete.
+
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileImport.jpg)
