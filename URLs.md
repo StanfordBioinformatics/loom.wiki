@@ -1,6 +1,6 @@
 This is a description of all URLs, the methods they route to, and the expected action.
 
-HTTP Verb | Path | View method | Description
+HTTP verb | URL | View | Description
 ----|----|----|----
 GET  | /api/status | analyses.views.status | Verify server is running
 GET | /api/analysis_request | analyses.views.analysis_request.index | Show all analysis requests
