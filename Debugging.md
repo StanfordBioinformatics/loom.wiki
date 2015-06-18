@@ -1,9 +1,11 @@
 Launching a local server through "bin/xppfserver start" will run the server in the background. For debugging it is useful to run the server in the foreground in one terminal so that developers can interact with the debugger.
 
 In one terminal, launch the server:
-   server/manage.py runserver
+
+    server/manage.py runserver
 
 In a separate terminal, send requests to the server, e.g. with curl or the xppf client
+
     bin/xpprun myjob.json
 
 Now when the server encounters "pdb.set_trace()" commands, it will bring up the debugger in the terminal where the server is running.
