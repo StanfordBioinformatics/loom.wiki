@@ -87,3 +87,6 @@ Enable the site:
     sudo unlink default
     sudo ln -s ../sites-available/xppf.conf
     sudo /etc/init.d/nginx restart
+
+## Production installation
+Review the [Django deployment checklist](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/).
