@@ -23,7 +23,7 @@
 
 ## Tests
 To test installation, run tests
-    xppf/bin/testsrunall
+    xppf/bin/run_all_tests
 
 ## Ubuntu setup of xppf
     bash
@@ -43,7 +43,7 @@ To test installation, run tests
     pip install -r xppf/requirements.txt
     export RACK_ENV=development # For testing only! Not safe for production
     xppf/server/manage.py syncdb
-    xppf/bin/testsrunall
+    xppf/bin/run_all_tests
 
 ## nginx web server
 Loosely following this guide:
