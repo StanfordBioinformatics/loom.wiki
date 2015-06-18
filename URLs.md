@@ -3,9 +3,9 @@ This is a description of all URLs, the methods they route to, and the expected a
 HTTP verb | URL | View | Description
 ----|----|----|----
 GET  | /api/status | analyses.views.status | Verify server is running
-GET | /api/analysis_request | analyses.views.analysis_request.index | Show all analysis requests
-POST | /api/analysis_request | analyses.views.analysis_request.create | Create a new analysis request
-GET | /api/analyses_request/$id | analysis.views.analysis_request.show | Show analysis request
+GET | /api/analysis_requests | analyses.views.analysis_request.index | Show all analysis requests
+POST | /api/analysis_requests | analyses.views.analysis_request.create | Create a new analysis request
+GET | /api/analyses_requests/$id | analysis.views.analysis_request.show | Show analysis request
 
 ## curl examples
 
