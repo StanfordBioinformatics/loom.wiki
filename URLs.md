@@ -29,4 +29,5 @@ POST | /api/file_locations/$id | analysis.views.show | Update file location
 ## curl examples
 
 * curl http://localhost:8000/status
-* curl -X POST -H "Content-type: application/json"|-d@pipeline_in_jsonformat.json http://localhost:8000/api/analysis_request
+* curl -X POST -H "Content-type: application/json" -d@../doc/examples/helloworld/helloworld.json http://127.0.0.1:8000/api/analysis_requests
+* curl -X POST -H "Content-type: application/json" -d '{"hash_function":"md5","hash_value":"b1946ac92492d2347c6235b4d2611184"}' http://127.0.0.1:8000/api/files
