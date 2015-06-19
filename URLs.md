@@ -6,7 +6,8 @@ HTTP verb | URL | View | Description
 ----|----|----|----
 GET  | /api/status | analyses.views.status | Verify server is running
 
-## Model URLs
+## REST URLs
+### Immutable models
 For each model, a URL exists for create, show, and index, following the same pattern as illustrated here with the AnalysisReqeust model: 
 
 HTTP verb | URL | View | Description
@@ -15,6 +16,7 @@ GET | /api/analysis_requests | analyses.views.analysis_request.index | Show all 
 POST | /api/analysis_requests | analyses.views.analysis_request.create | Create a new analysis request
 GET | /api/analyses_requests/$id | analysis.views.analysis_request.show | Show analysis request
 
+### Mutable models
 Mutable models have the methods shown above, plus an update method, as shown here for FileLocation. Attempting to update an immutable model will return an error code.
 
 HTTP verb | URL | View | Description
