@@ -101,3 +101,4 @@ File imports use a mutable object to track progress (FileImportRequest) and an i
 * Update doc examples if needed. doc/examples.helloworld/make_helloworld.py and helloworld.json
 * Update analyses/test/test_models.py. Add test if needed
 * Make sure all tests are passing with bin/run_all_tests, and fix any problems
+* Update the wiki and design documents. Original diagrams are on genmymodel.com. Nathan Hammond and Isaac Liao have access
