@@ -92,3 +92,12 @@ Note: The Subclass behavior of mutable and immutable objects comes into play her
 File imports use a mutable object to track progress (FileImportRequest) and an immutable object to permanently record the event after completion (FileImportRecord) similar to steps and analyses. A FileImportRequest must create the file before it is uploaded, which necessitates running a hash on the file prior to upload. The FileImportRequest may specify a target FileLocation, and that location will be assigned to the File after upload is complete.
 
 ![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Class_Diagram_FileImport.jpg)
+
+# Checklist for updating analysis or adding analysis models
+* Edit the models in server/analyses/models.py
+* Inherit from (MutableModel, NamedModel) or (ImmutableModel, NamedModel)
+* Assign the single and plural lowercase name to the "_class_name" property. Used for URLs and messages
+* To add to the rest interface, add the class to 'model_class' in server/analyses/urls.py
+* Update doc examples if needed. doc/examples.helloworld/make_helloworld.py and helloworld.json
+* Update analyses/test/test_models.py. Add test if needed
+* Make sure all tests are passing with bin/run_all_tests, and fix any problems
