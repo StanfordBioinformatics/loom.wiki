@@ -1,43 +1,41 @@
-# Welcome to the XPPF Wiki!
-This is a place for the development team to document XPPF while it is under development. Feel free to use this as scratch space for half-baked ideas.
-
 # What is XPPF?
-The eXtremely Portable Pipeline Framework (XPPF) is a platform for creating and running analysis pipelines that can be easily executed in a variety of environments (local, job scheduler, cloud), using a variety of types of persistent storage (cloud, local).
+The eXtremely Portable Pipeline Framework, is a tool to create and execute bioinformatics workflows.
 
-It also provides a convenient means of exactly describing an analysis performed, the executables used, and the input files used, such that an analysis can be shared with others for review.
+We observed that many bioinformaticians are doing analysis in a way that is not repeatable or traceable, and that cannot be easily migrated to a new compute environment. For example:
+* Depending on local software installations and environment settings
+* Executing commands manually
+* Failing to record analysis details and results in a database
+* Depending on file names and paths that may change over time and cannot be verified
 
-Direct access to the storage system for inputs and outputs is not required to run an analysis. Rather, data and analyses are published through a web interface. This allows XPPF to handle access controls and access logging, useful for regulatory compliance and for reducing the chance of accidental data loss from human error. The analysis records track the provenance of each result, and built-in environment control and version management ensure reproducibility as long as the underlying applications are deterministic.
+XPPF is designed as an easy-to-use analysis platform that remedies these problems to make analysis repeatable, your results traceable, and your workflows portable to other platforms.
 
-Run-time environment management is fully automated and reproducible, requiring no intervention from the pipeline operator.
+# Why use XPPF?
 
-The result is an extremely convenient way to develop pipelines that can be easily moved or shared, and that generate data in such a way that it can be easily tracked, queried, and shared.
+## Make your analysis pipelines portable
+* XPPF uses Docker to make your pipelines platform-agnostic and to avoid using local software installations or environment settings
+* The same pipelines can be run in the cloud, on a local cluster, or on your laptop
+* XPPF will seamlessly pull data from your local path, a remote file server, or an object store
 
-## User stores
-For a full list of user stories to be supported, see the [User Stories wiki page](https://github.com/StanfordBioinformatics/xppf/wiki/User-stories).
+## Share your analysis and results
+* XPPF analyses and results are defined as JSON documents that can be easily shared by email
+* JSON documents defining analyses and results have the same meaning anywhere, with no dependencies on your software configuration, local environment settings, or file locations. External references to files or applications (docker images) can always be verified using a cryptographic hash of contents
 
-## Planned feature highlights:
-Data security 
-* encrypted data transmission
-* encrypted data storage
-* user access management
+## Keep your data secure
+* XPPF lets your run all your analysis with encryption of data in transit and at rest
 
-Traceability
-* access logging
-* analysis logs
-* data provenance tracking
+## Make sure your analysis repeatable
+* The same features that make XPPF sharable help to ensure repeatability: input files are verified with a cryptographic hash, and applications are stored in docker containers that can be verified by image ID
+* Analyses and results are recorded stored in a persistent database
 
-Repeatability
-* enforces consistency of processing environment and installed apps
-* version management
+## Never lose track of how a result was generated
+* When answering questions like "Where did this file come from?", "What software version did we use to produce this result", or "What settings did we use for this?", you should never be scrambling through your notes or digging through output logs. XPPF keeps track of result provenance and can tell you all the steps that were performed from import of the original input data to producing the final result.
 
-Flexibility
-* processing may be configured as local, cloud, or job scheduler
-* storage may be configured as local or cloud
-* backend web server may be run locally or remotely, including cloud
-* database may be MySQL or SQLite and can be local or remote, including cloud solutions
-* the same pipeline can can be run on any of the above without modification, simply by changing the configuration
+# What is the current status?
 
-Portability
-* runs on Docker containers, which allow platform-agnostic pipeline execution
-* supports cloud platforms for ease of deployment
-* database import and export functions simplify migration
+XPPF is under active development. To get involved, contact nhammond@stanford.edu
+
+# Contributors
+
+* Nathan Hammond
+* Isaac Liao
+* Ziliang Qian
