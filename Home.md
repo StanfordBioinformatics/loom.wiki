@@ -30,6 +30,12 @@ XPPF is designed as an easy-to-use analysis platform that remedies these problem
 ## Never lose track of how a result was generated
 * When answering questions like "Where did this file come from?", "What software version did we use to produce this result", or "What settings did we use for this?", you should never be scrambling through your notes or digging through output logs. XPPF keeps track of result provenance and can tell you all the steps that were performed from import of the original input data to producing the final result.
 
+# System architecture
+
+![](https://raw.githubusercontent.com/StanfordBioinformatics/xppf/master/doc/images/Architecture_Diagram.png)
+
+XPPF uses a client-server architecture, where all interactions by users with the master node are conducted over a REST interface. Analysis tasks are run on worker nodes managed by the master. However, all of these components can be deployed on a single laptop local job execution, which is often helpful for development and trouble-shooting of pipelines.
+
 # What is the current status?
 
 XPPF is under active development. To get involved, contact nhammond@stanford.edu
