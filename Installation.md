@@ -15,7 +15,7 @@
     virtualenv --no-site-packages env
     source env/bin/activate
     git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/requirements.txt
+    pip install -r xppf/master/requirements.txt
 
 ## XPPF configuration
 ### Development environment
@@ -40,7 +40,7 @@ To test installation, run tests
     
     virtualenv --no-site-packages env
     source env/bin/activate
-    pip install -r xppf/requirements.txt
+    pip install -r xppf/master/requirements.txt
     export RACK_ENV=development # For testing only! Not safe for production
     xppf/server/manage.py syncdb
     xppf/bin/run_all_tests
