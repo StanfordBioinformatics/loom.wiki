@@ -47,6 +47,7 @@ To test installation, run tests
 
 ## non-default settings
 To write the default settings to file, run:
+
     bin/xppfserver savesettings
 
 Then edit the file ˜/.xppf/settings.json. Any changes you make there will be used when the server starts.
