@@ -45,6 +45,14 @@ To test installation, run tests
     xppf/server/manage.py syncdb
     xppf/bin/run_all_tests
 
+## non-default settings
+To write the default settings to file, run:
+    bin/xppfserver savesettings
+
+Then edit the file ˜/.xppf/settings.json. Any changes you make there will be used when the server starts.
+
+For example, you may wish to change the LOG_LEVEL to 'DEBUG'.
+
 ## nginx web server
 Loosely following this guide:
 
