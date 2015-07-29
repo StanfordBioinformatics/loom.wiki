@@ -50,7 +50,7 @@ To write the default settings to file, run:
 
     bin/xppfserver savesettings
 
-Then edit the file ˜/.xppf/settings.json. Any changes you make there will be used when the server starts.
+Then edit the file ~/.xppf/settings.json. Any changes you make there will be used when the server starts.
 
 For example, you may wish to change the LOG_LEVEL to 'DEBUG'.
 
