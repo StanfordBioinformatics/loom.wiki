@@ -16,6 +16,7 @@
     source env/bin/activate
     git clone https://github.com/StanfordBioinformatics/xppf.git
     pip install -r xppf/master/requirements.txt
+    xppf/master/manage.py migrate
 
 ## XPPF configuration
 ### Development environment
@@ -42,7 +43,7 @@ To test installation, run tests
     source env/bin/activate
     pip install -r xppf/master/requirements.txt
     export RACK_ENV=development # For testing only! Not safe for production
-    xppf/server/manage.py syncdb
+    xppf/master/manage.py migrate
     xppf/bin/run_all_tests
 
 ## non-default settings
