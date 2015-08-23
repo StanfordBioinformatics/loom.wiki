@@ -1,7 +1,7 @@
 # Installation instructions   
 ## System-wide installation (not recommended)
     git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/requirements.txt # may require sudo
+    pip install -r xppf/master/requirements.txt # may require sudo
 
 ## Using virtualenv (recommended)
 ### Requirements
