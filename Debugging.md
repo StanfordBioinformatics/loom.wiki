@@ -4,6 +4,10 @@ In one terminal, launch the server:
 
     server/manage.py runserver
 
+If you want it to be accessible from other than localhost, use:
+
+    server/manage.py runserver 0.0.0.0
+
 In a separate terminal, send requests to the server, e.g. with curl or the xppf client
 
     bin/xpprun myjob.json
