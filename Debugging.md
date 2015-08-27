@@ -4,9 +4,9 @@ In one terminal, launch the server:
 
     master/manage.py runserver
 
-If you want it to be accessible from other than localhost, use:
+If you want it to accept connections from outside of localhost, on port 8000:
 
-    master/manage.py runserver 0.0.0.0
+    master/manage.py runserver 0.0.0.0:8000
 
 In a separate terminal, send requests to the server, e.g. with curl or the xppf client
 
