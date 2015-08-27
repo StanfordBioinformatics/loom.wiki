@@ -2,11 +2,11 @@ Launching a local server through "bin/xppfserver start" will run the server in t
 
 In one terminal, launch the server:
 
-    server/manage.py runserver
+    master/manage.py runserver
 
 If you want it to be accessible from other than localhost, use:
 
-    server/manage.py runserver 0.0.0.0
+    master/manage.py runserver 0.0.0.0
 
 In a separate terminal, send requests to the server, e.g. with curl or the xppf client
 
