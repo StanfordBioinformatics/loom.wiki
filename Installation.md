@@ -12,7 +12,7 @@
 ### Installation steps
     mkdir xppf
     cd xppf
-    virtualenv --no-site-packages env
+    virtualenv env
     source env/bin/activate
     git clone https://github.com/StanfordBioinformatics/xppf.git
     pip install -r xppf/master/requirements.txt
