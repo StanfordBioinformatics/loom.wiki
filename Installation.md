@@ -2,7 +2,7 @@
 ## Using virtualenv (recommended)
 ### Requirements
     python >= 2.7 < 3.x
-    pip # http://pip.readthedocs.org/en/latest/installing.html
+    pip # http://pip.readthedocs.org/en/stable/installing/
     virtualenv # use 'pip install virtualenv' to install
     Docker
 
