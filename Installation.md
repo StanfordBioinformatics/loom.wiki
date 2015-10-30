@@ -18,7 +18,7 @@
     pip install -r loom/master/requirements.txt
     loom/master/manage.py migrate
 
-## XPPF configuration
+## loom configuration
 ### Development environment
 * Set RACK_ENV=development in your bash initialization script.
 
