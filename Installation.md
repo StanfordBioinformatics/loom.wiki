@@ -1,6 +1,6 @@
 # Installation instructions   
 ## System-wide installation (not recommended)
-    git clone https://github.com/StanfordBioinformatics/loom.git development
+    git clone -b development https://github.com/StanfordBioinformatics/loom.git
     pip install -r loom/master/requirements.txt # may require sudo
 
 ## Using virtualenv (recommended)
@@ -14,7 +14,7 @@
     cd loom
     virtualenv env
     source env/bin/activate
-    git clone https://github.com/StanfordBioinformatics/loom.git development
+    git clone -b development https://github.com/StanfordBioinformatics/loom.git development
     pip install -r loom/master/requirements.txt
     loom/master/manage.py migrate
 
