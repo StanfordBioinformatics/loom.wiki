@@ -11,7 +11,7 @@
     cd loom
     virtualenv env
     source env/bin/activate
-    git clone -b development https://github.com/StanfordBioinformatics/loom.git development
+    git clone -b development https://github.com/StanfordBioinformatics/loom.git
     pip install -r loom/master/requirements.txt
     loom/master/manage.py migrate
 
