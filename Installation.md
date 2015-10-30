@@ -4,6 +4,7 @@
     python >= 2.7 < 3.x
     pip # http://pip.readthedocs.org/en/latest/installing.html
     virtualenv # use 'pip install virtualenv' to install
+    Docker
 
 ### Installation steps
     mkdir loom
