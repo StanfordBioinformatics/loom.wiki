@@ -1,7 +1,7 @@
 # Installation instructions   
 ## System-wide installation (not recommended)
-    git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/master/requirements.txt # may require sudo
+    git clone https://github.com/StanfordBioinformatics/loom.git development
+    pip install -r loom/master/requirements.txt # may require sudo
 
 ## Using virtualenv (recommended)
 ### Requirements
@@ -10,13 +10,13 @@
     virtualenv # use 'pip install virtualenv' to install
 
 ### Installation steps
-    mkdir xppf
-    cd xppf
+    mkdir loom
+    cd loom
     virtualenv env
     source env/bin/activate
-    git clone https://github.com/StanfordBioinformatics/xppf.git
-    pip install -r xppf/master/requirements.txt
-    xppf/master/manage.py migrate
+    git clone https://github.com/StanfordBioinformatics/loom.git development
+    pip install -r loom/master/requirements.txt
+    loom/master/manage.py migrate
 
 ## XPPF configuration
 ### Development environment
@@ -24,9 +24,9 @@
 
 ## Tests
 To test installation, run tests
-    xppf/bin/run_all_tests
+    loom/bin/run_all_tests
 
-## Ubuntu setup of xppf
+## Ubuntu setup of loom
     bash
     wget --no-check-certificate https://pypi.python.org/packages/source/s/setuptools/setuptools-1.4.2.tar.gz
     tar -xf setuptools-1.4.2.tar.gz 
@@ -35,16 +35,16 @@ To test installation, run tests
     sudo python get-pip.py
     sudo pip install virtualenv
     
-    sudo mkdir /usr/local/lib/xppf
-    cd /usr/local/lib/xppf
-    git clone https://github.com/StanfordBioinformatics/xppf.git
+    sudo mkdir /usr/local/lib/loom
+    cd /usr/local/lib/loom
+    git clone https://github.com/StanfordBioinformatics/loom.git
     
     virtualenv --no-site-packages env
     source env/bin/activate
-    pip install -r xppf/master/requirements.txt
+    pip install -r loom/master/requirements.txt
     export RACK_ENV=development # For testing only! Not safe for production
-    xppf/master/manage.py migrate
-    xppf/bin/run_all_tests
+    loom/master/manage.py migrate
+    loom/bin/run_all_tests
 
 ## non-default settings
 To write the default settings to file, run:
@@ -60,9 +60,9 @@ Loosely following this guide:
 
 http://epicserve-docs.readthedocs.org/en/latest/django/ubuntu-server-django-guide.html
 
-After installing xppf, start it (on gunicorn) like this:
+After installing loom, start it (on gunicorn) like this:
 
-    cd /usr/local/lib/xppf/xppf/bin
+    cd /usr/local/lib/loom/loom/bin
     ./xppfserver start
 
 Through the Azure user portal, enable the HTTP endpoint on the VM (HTTP, port 80, TCP protocol).
