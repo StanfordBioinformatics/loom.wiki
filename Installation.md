@@ -13,6 +13,9 @@
     source env/bin/activate
     git clone -b development https://github.com/StanfordBioinformatics/loom.git
     pip install -r loom/master/requirements.txt
+    add these settings to your .bash_profile (or other startup script):
+        RACK_ENV=development
+        PYTHONPATH={path to loom, e.g. ~/repos/loom}:$PYTHONPATH
     loom/master/manage.py migrate
 
 ## System-wide installation (not recommended)
