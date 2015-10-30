@@ -1,8 +1,4 @@
 # Installation instructions   
-## System-wide installation (not recommended)
-    git clone -b development https://github.com/StanfordBioinformatics/loom.git
-    pip install -r loom/master/requirements.txt # may require sudo
-
 ## Using virtualenv (recommended)
 ### Requirements
     python >= 2.7 < 3.x
@@ -17,6 +13,10 @@
     git clone -b development https://github.com/StanfordBioinformatics/loom.git development
     pip install -r loom/master/requirements.txt
     loom/master/manage.py migrate
+
+## System-wide installation (not recommended)
+    git clone -b development https://github.com/StanfordBioinformatics/loom.git
+    pip install -r loom/master/requirements.txt # may require sudo
 
 ## loom configuration
 ### Development environment
