@@ -53,7 +53,7 @@ To test installation, run tests
 ## non-default settings
 To write the default settings to file, run:
 
-    bin/xppfserver savesettings
+    bin/loomserver savesettings
 
 Then edit the file ~/.xppf/settings.json. Any changes you make there will be used when the server starts.
 
@@ -67,7 +67,7 @@ http://epicserve-docs.readthedocs.org/en/latest/django/ubuntu-server-django-guid
 After installing loom, start it (on gunicorn) like this:
 
     cd /usr/local/lib/loom/loom/bin
-    ./xppfserver start
+    ./loomserver start
 
 Through the Azure user portal, enable the HTTP endpoint on the VM (HTTP, port 80, TCP protocol).
 
