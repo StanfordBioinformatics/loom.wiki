@@ -55,7 +55,7 @@ To write the default settings to file, run:
 
     bin/loomserver savesettings
 
-Then edit the file ~/.xppf/settings.json. Any changes you make there will be used when the server starts.
+Then edit the file ~/.loom/settings.json. Any changes you make there will be used when the server starts.
 
 For example, you may wish to change the LOG_LEVEL to 'DEBUG'.
 
@@ -77,13 +77,13 @@ Then set up nginx:
 
 Edit this file as follows:
 
-    /etc/nginx/sites-available/xppf.conf:
+    /etc/nginx/sites-available/loom.conf:
 
     server {
         listen       80;
         server_name  localhost;
-        access_log   /var/log/nginx/xppf.access.log;
-        error_log    /var/log/nginx/xppf.error.log;
+        access_log   /var/log/nginx/loom.access.log;
+        error_log    /var/log/nginx/loom.error.log;
     
         location  / {
             proxy_pass            http://127.0.0.1:8000/;
@@ -99,7 +99,7 @@ Enable the site:
 
     cd /etc/nginx/sites-enabled/
     sudo unlink default
-    sudo ln -s ../sites-available/xppf.conf
+    sudo ln -s ../sites-available/loom.conf
     sudo /etc/init.d/nginx restart
 
 ## Production installation
