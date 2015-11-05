@@ -21,13 +21,13 @@ To save the current settings as default:
 
     bin/loomserver savesettings
 
-This will create a file in ~/.xppf/settings.json. The server will default to these settings if the file exists, and if the --settings flag is not used.
+This will create a file in ~/.loom/settings.json. The server will default to these settings if the file exists, and if the --settings flag is not used.
 
 To clear the saved default settings:
 
     bin/loomserver clearsettings
 
-This will delete the settings file from ~/.xppf
+This will delete the settings file from ~/.loom
 
 #Running jobs
 To submit a pipeline run request, where the pipeline and its elements are contained in 1 or more json files:
