@@ -593,7 +593,7 @@ Status: Incorporated into proposal
 
 * Isaac: Allow filename to be used throughout workflow. 
 
-Status: Allowed implicit input/output creation from a file name. Had to accommodate that "." in filenames do not fit will with our templates feature, so translated "." to "_" for creating channel_names from filenames, and vice versa.
+Status: Allowed implicit input/output creation from a file name. Had to accommodate that "." in filenames do not fit well with our templates feature, so translated "." to "_" for creating channel_names from filenames, and "_" to "." for the reverse.
 
 * Isaac: Eliminate the prefixes “constants”, “inputs”, and “outputs” from the template context. 
 
@@ -605,5 +605,5 @@ Status: Incorporated into proposal.
 
 * Isaac: Avoid using complicated template language for working with filename arrays during “merge” steps. 
 
-Status: Added default space-separated list and “separator” convenience function to handle most scenarios without loops or indexing.
+Status: Default rendering of lists is now space-separated, and added the “separator” convenience function to handle most scenarios without loops or indexing.
 
