@@ -520,7 +520,35 @@ This workflow uses implicit features to minimize the amount of text required to 
      -
       command: cat {{ inputs.hello_txt }} {{ inputs.hello_txt }} > {{ outputs.helloworld_out }}
       environment:
-       docker_image: ubuntu
+        docker_image: ubuntu
 
 ## Parallel workflow
 
+    name: hello_world_with_asterisks
+    inputs:
+     -
+      paths:
+       - 
+        hello.txt
+        world.txt
+      into: words_list
+    outputs:
+     - from: joinedwords_txt
+    steps:
+     -
+      stepname: wrap_word_with_asterisks
+      command: | 
+        echo "*" > {{ outputs.word_with_asterisks }}
+        cat {{ inputs.words }} >> {{ outputs.words_with_asterisks }}
+        echo "*" > {{ outputs.word_with_asterisks }}
+      environment:
+        docker_image: ubuntu
+     -
+      stepname: join_words
+      command: cat {{ inputs.words_with_asterisks }} >> {{ outputs.joinedwords_txt }}
+      environment:
+        docker_image: ubuntu
+      inputs:
+       -
+        from: words_with_asterisks
+        array_handling: merge
