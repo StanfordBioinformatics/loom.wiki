@@ -585,3 +585,9 @@ This workflow uses implicit features to minimize the amount of text required to 
         array_handling: merge
       # stepoutputs are created implicitly. Because of the output channel used in the command, 
       # Loom automatically creates an output with {"into": "joinedwords_txt", "path": "joinedwords.txt"}
+
+# Feedback
+* Isaac: Allow users to reference files in Loom server by name, not just ID. Copy and Paste of ID's is error prone. Status: Incorporated into proposal
+* Isaac: Allow filename to be used throughout workflow. Status: Allowed implicit input/output creation from a file name. Had to accommodate that "." in filenames do not fit will with our templates feature, so translated "." to "_" for creating channel_names from filenames, and vice versa.
+
+
