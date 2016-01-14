@@ -587,7 +587,23 @@ This workflow uses implicit features to minimize the amount of text required to 
       # Loom automatically creates an output with {"into": "joinedwords_txt", "path": "joinedwords.txt"}
 
 # Feedback
-* Isaac: Allow users to reference files in Loom server by name, not just ID. Copy and Paste of ID's is error prone. Status: Incorporated into proposal
-* Isaac: Allow filename to be used throughout workflow. Status: Allowed implicit input/output creation from a file name. Had to accommodate that "." in filenames do not fit will with our templates feature, so translated "." to "_" for creating channel_names from filenames, and vice versa.
+* Isaac: Allow users to reference files in Loom server by name, not just ID. Copy and Paste of ID's is error prone. 
 
+Status: Incorporated into proposal
+
+* Isaac: Allow filename to be used throughout workflow. 
+
+Status: Allowed implicit input/output creation from a file name. Had to accommodate that "." in filenames do not fit will with our templates feature, so translated "." to "_" for creating channel_names from filenames, and vice versa.
+
+* Isaac: Eliminate the prefixes “constants”, “inputs”, and “outputs” from the template context. 
+
+Status: Considering. It is harder but not impossible to infer outputs from the command if the reference doesn’t include the outputs prefix in “{{outputs.something}}. Also, there is a chance of collisions. We have keywords “index” and “array_length” as well. Properly warning or erring for collisions should be doable.
+
+* Isaac: Don’t declare “type” explicitly for data objects or for inputs/outputs. 
+
+Status: Incorporated into proposal.
+
+* Isaac: Avoid using complicated template language for working with filename arrays during “merge” steps. 
+
+Status: Added default space-separated list and “separator” convenience function to handle most scenarios without loops or indexing.
 
