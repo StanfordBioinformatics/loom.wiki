@@ -533,7 +533,10 @@ This workflow uses implicit features to minimize the amount of text required to 
         world.txt
       into: words_list
     outputs:
-     - from: joinedwords_txt
+     # Since we are explicitly declaring an output, all other files are flagged
+     # as intermediate and may be deleted according to a separate policy.
+     - 
+      from: joinedwords_txt
     steps:
      -
       stepname: wrap_word_with_asterisks
@@ -545,10 +548,14 @@ This workflow uses implicit features to minimize the amount of text required to 
         docker_image: ubuntu
      -
       stepname: join_words
+      # Here since array_handling is set to merge, inputs.words_with_asterisks is a list.
+      # By default it renders as a space-separated list.
       command: cat {{ inputs.words_with_asterisks }} >> {{ outputs.joinedwords_txt }}
       environment:
         docker_image: ubuntu
-      inputs:
+      stepinputs:
        -
         from: words_with_asterisks
         array_handling: merge
+      # stepoutputs are created implicitly. Because of the output channel used in the command, 
+      # Loom automatically creates an output with {"into": "joinedwords_txt", "path": "joinedwords.txt"}
