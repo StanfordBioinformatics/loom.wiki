@@ -178,7 +178,9 @@ The challenge is to make it as simple as possible for users to express a pipelin
 ## YAML or JSON support
 
 Both YAML and JSON formats are supported. They are read into a python object by the client and treated identically.
-Simplified language or internal workflow definition
+
+## Simplified language or internal workflow definition
+
 The client will accept a simplified workflow definition, using a workflow definition language with conveniences not possible in the internal workflow definition (such as specifying files by local path).
 
 The internal workflow definition will continue to reflect exactly the internal database representation of a workflow object, and this will also be accepted by the client.
@@ -195,7 +197,9 @@ Answer: Having two definition languages is confusing no matter what we call them
 
 Many options are valid with one value or with a list of values. We note the following scenarios:
 
-The option is logically a list, even though it may contain only one item. Using the singular form could falsely imply to the user that the relationship is one-to-one. This applies to:
+_The option is logically a list, even though it may contain only one item. Using the singular form could falsely imply to the user that the relationship is one-to-one._ 
+
+This applies to:
 
 * steps
 * inputs
@@ -206,13 +210,17 @@ The option is logically a list, even though it may contain only one item. Using 
 
 In this case, only the plural key is used, and its value must be a list.
 
-Depending on the usage, the option may either be logically singular or logically a list, even though the list may contain only one item. This occurs where the user may be working with either a File or a FileArray. There is a distinction between singular and plural forms in common language. This applies to these keys:
+_Depending on the usage, the option may either be logically singular or logically a list; there is a distinction between singular and plural forms in common language._ 
+
+This occurs where the user may be working with either a File or a FileArray. This applies to these keys:
 * id / ids
 * path / paths
 
 In this case, the two forms are treated as synonyms, and either form may accept either a single value or a list.
 
-Same as above, but only one word form makes sense in common language. This applies to these keys:
+_Same as above, but only one word form makes sense in common language._
+
+This applies to these keys:
 
 * contents
 * rename
@@ -249,11 +257,11 @@ Specifying a constant at the command line when it is not declared in the workflo
 ### inputs
 
 Each input definition must describe 
-how to locate the file (on disk, or in the Loom database), using a local “path” or an “id”.
-what channel the file flows into, using an “into” declaration.
+* how to locate the file (on disk, or in the Loom database), using a File "id" from loom or a local “path”.
+* what channel the file flows into, using an “into” declaration.
 
 Each input may optionally describe
-A new name to apply to the file or to each file in an array. When an input is specified by the hash of contents, no filename exists and the “rename” option is required.
+* A new name to apply to the file or to each file in an array. When an input is specified by the hash of contents, no filename exists and the “rename” option is required.
 
 Here are some examples:
 
@@ -335,13 +343,13 @@ In the examples above, “rename” is used only where it is required. However, 
 
 Each output definition must describe:
 
-* What channel the output flows out of, using a “from” declaration”
+* What channel the output flows out of, using a “from” declaration
 
 Optionally, each output describes:
 
-* A new name to apply to the file or to each file in an array. The “rename” option is never required.
+* A new name to apply to the file or to each file in an array using the "rename" option. This is never required.
 
-Here is an example:
+Here are some examples:
 
     outputs: 
      -
@@ -351,6 +359,12 @@ Here is an example:
       from: my_result
 
 If no workflow outputs are declared, all output files from all steps are treated as workflow outputs.
+
+If no "path" is given, the filename is created from the name of the channel. For example, given this command:
+
+    write_data.sh > {{ outputs.data_txt }}
+
+if the "output" declaration does not set a "path" for the data_txt, the channel name (data_txt) is converted into a file name by replacing underscores with periods, resulting in a filename of "data.txt".
 
 ### steps
 
@@ -371,11 +385,13 @@ Note that input declaration can be omitted when no inputs exist, and likewise fo
 
     command: cat {{ inputs.file_1 }} {{ inputs.file_2 }} > {{ outputs.merged_text }}
 
-will generate inputs file_1 and file_2, and output merged_text, even if these are not explicitly declared. (One caveat: since no filename is explicitly defined for the output “merged_text”, the channel name “merged_text” will be used for the filename. PROBLEM: template engine will not allow . in channel name.) In some cases, using additional options (e.g. rename) related to an input or output will require the user to explicitly define the input or output. In other cases, the filename does not appear explicitly in the command, forcing a separate declaration. (e.g. “samtools index genome.bam” would require an explicit declaration for the output file genome.bam.bai).
+will generate inputs file_1 and file_2, and output merged_text, even if these are not explicitly declared. (Caveat 1: Inputs have to come from somewhere, so although the stepinputs may be implied, an "inputs" declaration in the workflow must define file_1 and file_2. Caveat 2: Since no filename is explicitly defined for the output “merged_text”, the channel name “merged_text” will be used to create the filename but altered to "merged.txt".) 
+
+In some cases, using additional options (e.g. rename or array_handling) related to an input or output will require the user to explicitly define the input or output. In other cases, the filename does not appear explicitly in the command, forcing a separate declaration. (e.g. “samtools index genome.bam” would require an explicit declaration for the output file genome.bam.bai).
 
 #### stepname
 
-The step name enhances browsability of runs and results. The full name is generated by adding this suffix to a time stamp. If the name is not provided, the step ID is used instead.
+The step name enhances browsability of runs and results. The full name is generated by adding the specified name as a suffix to a time stamp. If the name is not provided, the step ID is used instead.
 
 #### environment
 
@@ -400,7 +416,7 @@ Currently the only type of environment supported is a docker container. The exam
 
 #### command
 
-Command may be a  single or multi-line expression to be executed in bash or by another interpreter if one is specified. Here are some examples:
+Command may be a single or multi-line expression to be executed in bash or by another interpreter if one is specified. Here are some examples:
 
     # single-line command
     command: echo test > {{ outputs.result }}
@@ -432,7 +448,11 @@ Here is an example:
 
 #### stepinputs
 
-An input maps a data channel to a local name and a file path. However, neither of these is required. If the user just gives a “from” value for the input, the channel name and the existing filename will be used. These can be renamed using “as” and “rename”, respectively.
+A stepinput maps a data channel to a local file path. 
+
+However, this is not required, and definition of stepinputs can be implicit. If the user does not give a "rename" value, the existing filename will be used.
+
+A common scenario is to use something like "{{ inputs.my_channel_name }}" in the command. This will implicitly create a stepinput with {"from": "my_channel_name"} and no "rename" value.
 
 Here are some examples:
 
@@ -445,9 +465,12 @@ Here are some examples:
       rename: input.txt
      -
       from: array_in
+      # for_each is default so the next line is not needed.
+      array_handling: for_each
       rename: “input{{ index }}.txt”
      -
       from: array_in
+      array_handling: merge
       rename:
      -
       file1.txt
@@ -475,28 +498,31 @@ Outputs give a file path or glob pattern to match a File or FileArray. Here are 
 
 The default interpreter is bash. Other interpreters may be supplied as executables on the path or as absolute paths to the interpreter, e.g. “python” or “/usr/bin/python”.
 
+For example:
+
+    interpreter: python
+
 ## Parallel workflows
 
-Parallel workflows are created by iterating over one or more FileArrays. To initiate a loop, a step accepts an array into a stepinput of with “array_handling: for_each”. To end a loop, a step accepts the loop output into a stepinput set to “array_handling: merge”.
+Parallel workflows are created by iterating over one or more FileArrays. To initiate a loop, a step accepts an array into a stepinput with {“array_handling": "for_each”}. To end a loop, a step accepts the loop output into a stepinput set to {“array_handling": "merge”}.
 
-It is not necessary to explicitly designate inputs or outputs as arrays or scalars. Outputs create arrays if they use the “path/paths” declaration finds multiple files. Inputs expect individual files by default. If they receive an array, they resort to the default “array_handling: for_each” behavior and operate on each member of the array, unless they are flagged as “array_handling: merge”, in which case they operate on the entire array of input files at once.
+It is not necessary to explicitly designate inputs or outputs as arrays or scalars. Outputs create arrays if the “path/paths” declaration finds multiple files. Inputs expect individual files by default. If they receive an array, they resort to the default {“array_handling": "for_each”} behavior and operate on each member of the array, unless they are flagged as {“array_handling": "merge”}, in which case they operate on the entire array of input files at once.
 
-More complicated scenarios are possible when more than one input on a step receive an array. If two inputs in the same step receive arrays of the same length, either dot-product or cross-product could be expected. With more than two arrays, even more methods of merging the arrays are possible.
+More complicated scenarios are possible when multiple inputs on one step receive an array. If two inputs in the same step receive arrays of the same length, either dot-product or cross-product could be expected. With more than two arrays, even more methods of merging the arrays are possible.
 
 We choose to ignore the more complicated possibilities until we see use cases that require them. To handle the more simple cases, we implement the following behavior scenario:
 
-Any number of ports with “for_each” type, receiving either 1 File or a FileArray of n Files (where n is consistent across all ports), plus any number of ports with “merge” behavior
+_Any number of ports with “for_each” type, receiving a FileArray of _n_ Files (where _n_ is consistent across all ports), plus any number of ports receiving a single file, plus any number of ports with "array_handling" set to "merge"_
 
-In this case, dot-product behavior will be executed, resulting in n runs for this step.
-Command syntax in merge steps
+In this case, dot-product behavior will be executed, resulting in _n_ runs for this step.
 
-In merge steps, the “inputs.portname” handle returns an array. Complex behaviors can be implemented using the jinja template language. For example:
+## Command syntax in merge steps
+
+In merge steps, the “{{ inputs.channelname }}” handle returns an array. Complex behaviors can be implemented using the Jinja2 template language. For example:
 
     command: mycmd {% for file in input_ports.test_input %} Input={{ file }}{% endfor %}
 
-However, we provide several convenience functions to simplify command rendering in common scenarios. The convenience functions are listed here:
-
-Below are some examples of commands that operate on merged file arrays.
+However, we provide the "separator" convenience function to simplify command rendering in common scenarios. Additionally, we set the default rendering to a space-separated list. Below are some examples of commands that operate on merged file arrays.
 
     # Space separated list
     command: cat {{ inputs.array_in }} > merge.txt
