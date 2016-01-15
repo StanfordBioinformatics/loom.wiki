@@ -581,30 +581,25 @@ This workflow uses implicit features to minimize the amount of text required to 
 
 ## Simple nonparallel workflow with hashes
 
+    constants:
+     - hello_file: ~
     inputs:
-     -
-      id: hello.txt@46a09b9e7ce8
-      into: hello_txt
-     -
-      id: world.txt@0ba0af9cc462
-      into: world_txt
+     - id: {{ hello_file }}
+       into: hello_txt
+     - id: world.txt@0ba0af9cc462
+       into: world_txt
     outputs:
-     -
-      from: helloworld_txt
+     - from: helloworld_txt
     steps:
-     -
-      command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
-      environment:
-        docker_image: ubuntu:14.04@c4bea91afef3
-      stepinputs:
-       -
-        from: world_txt
-       -
-        from: hello_txt
+     - command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+       environment:
+         docker_image: ubuntu:14.04@c4bea91afef3
+       stepinputs:
+        - from: world_txt
+        - from: hello_txt
       stepoutputs:
-       -
-        path: helloworld.txt
-        into: helloworld_txt
+       - path: helloworld.txt
+         into: helloworld_txt
 
 ## Parallel workflow
 
