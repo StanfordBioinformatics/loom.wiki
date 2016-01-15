@@ -579,6 +579,33 @@ This workflow uses implicit features to minimize the amount of text required to 
         path: helloworld.txt
         into: helloworld_txt
 
+## Simple nonparallel workflow with hashes
+
+    inputs:
+     -
+      id: hello.txt@46a09b9e7ce8560661a836bac094fcd513dcad47d37bd84d90610fd65811c579
+      into: hello_txt
+     -
+      id: world.txt@0ba0af9cc462eda75450ba91f2668a7d0454141c953d7f733d46c320d06fa2fd
+      into: world_txt
+    outputs:
+     -
+      from: helloworld_txt
+    steps:
+     -
+      command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+      environment:
+        docker_image: ubuntu:14.04@c4bea91afef3
+      stepinputs:
+       -
+        from: world_txt
+       -
+        from: hello_txt
+      stepoutputs:
+       -
+        path: helloworld.txt
+        into: helloworld_txt
+
 ## Parallel workflow
 
     name: hello_world_with_asterisks
