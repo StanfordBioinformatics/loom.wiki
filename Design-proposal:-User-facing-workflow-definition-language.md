@@ -533,7 +533,34 @@ However, we provide the "separator" convenience function to simplify command ren
 
 # Examples
 
-## Minimal nonparallel workflow
+## Simple nonparallel workflow with no implicit definitions
+
+    inputs:
+     -
+      path: /local/path/to/hello.txt
+      into: hello_txt
+     -
+      path: /local/path/to/world.txt
+      into: world_txt
+    outputs:
+     -
+      from: helloworld_txt
+    steps:
+     -
+      command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+      environment:
+        docker_image: ubuntu
+      stepinputs:
+       -
+        from: world_txt
+       -
+        from: hello_txt
+      stepoutputs:
+       -
+        path: helloworld.txt
+        into: helloworld_txt
+
+## Simple nonparallel workflow with implicit definitions
 
 This workflow uses implicit features to minimize the amount of text required to define a pipeline. Inputs and outputs are implicitly created for the step. The step output is implicitly assigned as output for the workflow. The workflow inputs do not explicitly declare channel names but implicitly accept "hello_txt" and "world_txt" as channel names. The workflow accepts defaults for resource definitions and does not give a workflow name or a step name. The result is a very succinct workflow definition.
 
@@ -541,12 +568,16 @@ This workflow uses implicit features to minimize the amount of text required to 
      -
       path: /local/path/to/hello.txt
      -
-      path: /local/path/to/world.txt
+      path: /local/path/to/world.txt      
     steps:
      -
-      command: cat {{ inputs.hello_txt }} {{ inputs.hello_txt }} > {{ outputs.helloworld_out }}
+      command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
       environment:
         docker_image: ubuntu
+      stepoutputs:
+       -
+        path: helloworld.txt
+        into: helloworld_txt
 
 ## Parallel workflow
 
@@ -606,4 +637,3 @@ Status: Incorporated into proposal.
 * Isaac: Avoid using complicated template language for working with filename arrays during “merge” steps. 
 
 Status: Default rendering of lists is now space-separated, and added the “separator” convenience function to handle most scenarios without loops or indexing.
-
