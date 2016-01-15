@@ -584,7 +584,7 @@ This workflow uses implicit features to minimize the amount of text required to 
     constants:
      - hello_file: ~
     inputs:
-     - id: {{ hello_file }}
+     - path: {{ hello_file }}
        into: hello_txt
      - id: world.txt@0ba0af9cc462
        into: world_txt
