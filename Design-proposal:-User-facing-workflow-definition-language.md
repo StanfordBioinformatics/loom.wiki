@@ -373,13 +373,13 @@ Steps may contain the following components:
 * stepoutputs
 * interpreter
 
-Note that input declaration can be omitted when no inputs exist, and likewise for outputs. This is possible but unusual. More commonly, the input and output declarations may be implicit, where a reference to an input or output is found in the command, for example:
+Note that input declaration can be omitted when no inputs exist, and likewise for outputs. This is possible but unusual. More commonly, the stepinput declarations may be implicit (but not the stepoutputs), where a reference to an input is found in the command, for example:
 
-    command: cat {{ inputs.file_1 }} {{ inputs.file_2 }} > {{ outputs.merged_text }}
+    command: cat {{ file_1 }} {{ file_2 }} > {{ merged_text }}
 
-will generate inputs file_1 and file_2, and output merged_text, even if these are not explicitly declared. (Caveat 1: Inputs have to come from somewhere, so although the stepinputs may be implied, an "inputs" declaration in the workflow must define file_1 and file_2. Caveat 2: Since no filename is explicitly defined for the output “merged_text”, the channel name “merged_text” will be used to create the filename but altered to "merged.txt".) 
+will generate inputs file_1 and file_2, even if these are not explicitly declared. (Caveat: Inputs have to come from somewhere, so although the stepinputs may be implied, an "inputs" declaration in the workflow must define file_1 and file_2. ) 
 
-In some cases, using additional options (e.g. rename or array_handling) related to an input or output will require the user to explicitly define the input or output. In other cases, the filename does not appear explicitly in the command, forcing a separate declaration. (e.g. “samtools index genome.bam” would require an explicit declaration for the output file genome.bam.bai).
+It is not always feasible to use implicit definition of stepinputs. In some cases, using additional options (e.g. rename or array_handling) necessitates an explicit stepinput definition. In other cases, the filename does not appear explicitly in the command, forcing a separate declaration. (e.g. “samtools index genome.bam” would require an explicit declaration for the output file genome.bam.bai).
 
 #### stepname
 
@@ -411,7 +411,7 @@ Currently the only type of environment supported is a docker container. The exam
 Command may be a single or multi-line expression to be executed in bash or by another interpreter if one is specified. Here are some examples:
 
     # single-line command
-    command: echo test > {{ outputs.result }}
+    command: echo test > {{ result }}
 
     # long single-line command split across lines
     command: >
@@ -420,8 +420,8 @@ Command may be a single or multi-line expression to be executed in bash or by an
 
     # multiple-line command
     command: |
-     echo test > {{ outputs.result }}
-     echo 123 >> {{ outputs.result }}
+     echo test > {{ result }}
+     echo 123 >> {{ result }}
 
 #### resources
 
@@ -444,7 +444,7 @@ A stepinput maps a data channel to a local file path.
 
 However, this is not required, and definition of stepinputs can be implicit. If the user does not give a "rename" value, the existing filename will be used.
 
-A common scenario is to use something like "{{ inputs.my_channel_name }}" in the command. This will implicitly create a stepinput with {"from": "my_channel_name"} and no "rename" value.
+A common scenario is to use something like "{{ my_channel_name }}" in the command. This will implicitly create a stepinput with {"from": "my_channel_name"} and no "rename" value.
 
 Here are some examples:
 
@@ -510,24 +510,24 @@ More complicated scenarios are possible when multiple inputs on one step receive
 
 We choose to ignore the more complicated possibilities until we see use cases that require them. To handle the more simple cases, we implement the following behavior scenario:
 
-_Any number of ports with “for_each” type, receiving a FileArray of _n_ Files (where _n_ is consistent across all ports), plus any number of ports receiving a single file, plus any number of ports with "array_handling" set to "merge"_
+_Any number of ports with “for_each” type, receiving a FileArray of _n_ Files (where _n_ is consistent across all for_each ports receiving an array), plus any number of ports receiving a single file, plus any number of ports with "array_handling" set to "merge"_
 
 In this case, dot-product behavior will be executed, resulting in _n_ runs for this step.
 
 ## Command syntax in merge steps
 
-In merge steps, the “{{ inputs.channelname }}” handle returns an array. Complex behaviors can be implemented using the Jinja2 template language. For example:
+In merge steps, the template call “{{ _myinputname_ }}” returns an array. Complex behaviors can be implemented using the Jinja2 template language. For example:
 
-    command: mycmd {% for file in input_ports.test_input %} Input={{ file }}{% endfor %}
+    command: mycmd {% for file in test_input %} Input={{ file }}{% endfor %}
 
-However, we provide the "separator" convenience function to simplify command rendering in common scenarios. Additionally, we set the default rendering to a space-separated list. Below are some examples of commands that operate on merged file arrays.
+However, in order to avoid complex template syntax for almost all common scenarios, we set the default rendering to a space-separated list, and provide the "separator" convenience function to accommodate other separators. Below are some examples of commands that operate on merged file arrays.
 
     # Space separated list
-    command: cat {{ inputs.array_in }} > merge.txt
+    command: cat {{ array_in }} > merge.txt
     # Comma separated list
-    command: cat {{ inputs.array_in.separator(‘, ’) }} > merge.txt
+    command: cat {{ array_in.separator(', ') }} > merge.txt
     # Complex example
-    command: mycmd Input={{ inputs.array_in.separator(‘ Input=’) }}
+    command: mycmd Input={{ array_in.separator(' Input=') }}
 
 # Examples
 
@@ -560,22 +560,73 @@ However, we provide the "separator" convenience function to simplify command ren
 
 ## Simple nonparallel workflow with implicit definitions
 
-This workflow uses implicit features to minimize the amount of text required to define a pipeline. Inputs and outputs are implicitly created for the step. The step output is implicitly assigned as output for the workflow. The workflow inputs do not explicitly declare channel names but implicitly accept "hello_txt" and "world_txt" as channel names. The workflow accepts defaults for resource definitions and does not give a workflow name or a step name. The result is a very succinct workflow definition.
+This workflow uses implicit features to minimize the amount of text required to define a pipeline. Stepinputs are implicitly created. The workflow inputs do not explicitly declare channel names but implicitly accept "hello_txt" and "world_txt" as channel names. The workflow accepts defaults for resource definitions and does not give a workflow name or a step name. The result is a very succinct workflow definition.
 
     inputs:
-     -
-      path: /local/path/to/hello.txt
-     -
-      path: /local/path/to/world.txt      
+     - path: /local/path/to/hello.txt
+     - path: /local/path/to/world.txt      
+    outputs:
+     - from: helloworld_txt
     steps:
-     -
-      command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
-      environment:
-        docker_image: ubuntu
-      stepoutputs:
-       -
-        path: helloworld.txt
-        into: helloworld_txt
+     - command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+       environment:
+         docker_image: ubuntu
+       stepoutputs:
+        - into: helloworld_txt
+
+## Simple nonparallel workflow with explicit definitions
+
+Here is the same workflow as above but with no implicit definitions.
+
+    name: helloworld
+    inputs:
+     - path: /local/path/to/hello.txt
+       into: hello_txt
+     - path: /local/path/to/world.txt
+       into: world_txt
+    outputs:
+     - from: helloworld_txt
+    steps:
+     - stepname: mergetext
+     - command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+       environment:
+         docker_image: ubuntu
+       stepinputs:
+        - from: hello_txt
+        - from: world_txt
+       stepoutputs:
+        - into: helloworld_txt
+          path: helloworld.txt
+
+## Simple nonparallel workflow with explicit definitions and renames
+
+Here is the same workflow again but taking every opportunity to rename a file:
+
+    name: helloworld
+    inputs:
+     - path: /local/path/to/hello.txt
+       into: hello_txt
+       rename: hello_in.txt
+     - path: /local/path/to/world.txt
+       into: world_txt
+       rename: world_in.txt
+    outputs:
+     - from: helloworld_txt
+       rename: helloworld_out.txt
+    steps:
+     - stepname: mergetext
+     - command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+       environment:
+         docker_image: ubuntu
+       stepinputs:
+        - from: hello_txt
+          rename: input1.txt
+        - from: world_txt
+          rename: input2.txt
+       stepoutputs:
+        - into: helloworld_txt
+          path: merged.txt
+          rename: helloworld.txt
 
 ## Simple nonparallel workflow with hashes
 
@@ -601,41 +652,35 @@ This workflow uses implicit features to minimize the amount of text required to 
 
 ## Parallel workflow
 
-    name: hello_world_with_asterisks
+    name: hello_world_with_punctuation
     inputs:
-     -
-      paths:
-       - 
-        hello.txt
-        world.txt
-      into: words_list
+     - paths:
+        - hello.txt
+          world.txt
+       into: words
     outputs:
-     # Since we are explicitly declaring an output, all other files are flagged
-     # as intermediate and may be deleted according to a separate policy.
-     - 
-      from: joinedwords_txt
+     - from: joinedwords_txt
     steps:
-     -
-      stepname: wrap_word_with_asterisks
-      command: | 
-        echo "*" > {{ outputs.word_with_asterisks }}
-        cat {{ inputs.words }} >> {{ outputs.words_with_asterisks }}
-        echo "*" > {{ outputs.word_with_asterisks }}
-      environment:
-        docker_image: ubuntu
-     -
-      stepname: join_words
-      # Here since array_handling is set to merge, inputs.words_with_asterisks is a list.
-      # By default it renders as a space-separated list.
-      command: cat {{ inputs.words_with_asterisks }} >> {{ outputs.joinedwords_txt }}
-      environment:
-        docker_image: ubuntu
-      stepinputs:
-       -
-        from: words_with_asterisks
-        array_handling: merge
-      # stepoutputs are created implicitly. Because of the output channel used in the command, 
-      # Loom automatically creates an output with {"into": "joinedwords_txt", "path": "joinedwords.txt"}
+     - stepname: wrap_word_with_commas
+       command: | 
+         echo "," > {{ word_with_commas }}
+         cat {{ words }} >> {{ word_with_commas }}
+         echo "," > {{ word_with_commas }}
+       environment:
+         docker_image: ubuntu
+       outputs:
+        - into: word_with_commas
+     - stepname: join_words
+       # Here since array_handling is set to merge, words_with_commas is a list.
+       # By default it renders as a space-separated list.
+       command: cat {{ words_with_commas }} >> {{ joinedwords_txt }}
+       environment:
+         docker_image: ubuntu
+       stepinputs:
+        - from: words_with_commas
+          array_handling: merge
+       stepoutputs
+        - into: joinedwords_txt
 
 # Feedback
 * Isaac: Allow users to reference files in Loom server by name, not just ID. Copy and Paste of ID's is error prone. 
@@ -649,6 +694,8 @@ Status: Allowed implicit input/output creation from a file name. Had to accommod
 * Isaac: Eliminate the prefixes “constants”, “inputs”, and “outputs” from the template context. 
 
 Status: Considering. It is harder but not impossible to infer outputs from the command if the reference doesn’t include the outputs prefix in “{{outputs.something}}. Also, there is a chance of collisions. We have keywords “index” and “array_length” as well. Properly warning or erring for collisions should be doable.
+
+Update: Incorporated into proposal.
 
 * Isaac: Don’t declare “type” explicitly for data objects or for inputs/outputs. 
 
