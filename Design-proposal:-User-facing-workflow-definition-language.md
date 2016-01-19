@@ -358,14 +358,6 @@ Here are some examples:
      -
       from: my_result
 
-If no workflow outputs are declared, all output files from all steps are treated as workflow outputs.
-
-If no "path" is given, the filename is created from the name of the channel. For example, given this command:
-
-    write_data.sh > {{ outputs.data_txt }}
-
-if the "output" declaration does not set a "path" for the data_txt, the channel name (data_txt) is converted into a file name by replacing underscores with periods, resulting in a filename of "data.txt".
-
 ### steps
 
 Steps must contain the following components:
@@ -493,6 +485,12 @@ Outputs give a file path or glob pattern to match a File or FileArray. Here are 
       into: array_out
       path: file??.txt,file100.txt
       # rename is optional
+
+If no "path" is given, the filename is created from the name of the channel. For example, given this command:
+
+    write_data.sh > {{ data_txt }}
+
+if the "stepoutput" declaration does not set a "path" for the data_txt, the channel name (data_txt) is converted into a file name by replacing underscores with periods, resulting in a filename of "data.txt".
 
 #### interpreter
 
