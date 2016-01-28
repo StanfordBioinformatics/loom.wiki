@@ -52,5 +52,6 @@ A DataObject is anything that can be used as an input or produced as an output.
 
 # Generating model graphs
 The graphs above can be regenerated with the script loom/utils/graph_model_plots.sh
+
 You must first install django-extensions Graph Models and its dependencies. Instructions [are found here](http://django-extensions.readthedocs.org/en/latest/graph_models.html)
 
