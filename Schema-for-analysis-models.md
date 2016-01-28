@@ -102,3 +102,7 @@ File imports use a mutable object to track progress (FileImportRequest) and an i
 * Update analyses/test/test_models.py. Add test if needed
 * Make sure all tests are passing with bin/run_all_tests, and fix any problems
 * Update the wiki and design documents. Original diagrams are on genmymodel.com. Nathan Hammond and Isaac Liao have access
+
+# On generating model graphs
+Instructions for installing and using django-extensions Graph Models [are found here](http://django-extensions.readthedocs.org/en/latest/graph_models.html)
+After installation, run the script in loom/utils/graph_model_plots.sh
