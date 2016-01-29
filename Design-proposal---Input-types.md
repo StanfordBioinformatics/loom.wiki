@@ -13,7 +13,7 @@ In addition to File and FileArray input/output types, we need to be able to outp
 
 The template engine provides a good mechanism for passing values into a step. For example, where one of the inputs is named "N_CORES", the user can write a command that passes this value to his script from the command line, e.g. "run_my_code.sh --cores {{ N_CORES }}".
 
-Getting values out of a step is more difficult. We propose a magic file called "output.json", where the root level fields names are matched to output names for the step. For example, with stepoutputs named "PASS", "TiTv", "Data", the file output.json might contain the following: {"PASS": true, "TiTv": 2.17, "Data": {"SampleTable": [['ID', 'gender', 'age'], ['sample1', 'm', 30], ['sample2', 'f', 55]], "nsamples": 2}}. The JSON data types must match the fields defined on the model, e.g. PASS = BooleanField, TiTv = FloatField, JSON = JSONField.
+Getting values out of a step is more difficult. We propose a magic file called "output.json", where the root level fields names are matched to output names for the step. For example, with stepoutputs named "PASS", "TiTv", "Data", the file output.json might contain the following: {"PASS": true, "TiTv": 2.17, "Data": {"SampleTable": [ ["ID", "gender", "age"], ["sample1", "m", 30], ["sample2", "f", 55] ], "nsamples": 2}}. The JSON data types must match the fields defined on the model, e.g. PASS = BooleanField, TiTv = FloatField, JSON = JSONField.
 
 # Merging arrays
 
