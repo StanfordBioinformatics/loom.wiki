@@ -682,6 +682,59 @@ Here is the same workflow again but taking every opportunity to rename a file:
        stepoutputs
         - into: joinedwords_txt
 
+## Nested workflows [Work in progress]
+
+Suppose the helloworld workflow is already defined:
+
+    name: helloworld
+    inputs:
+     - path: /local/path/to/hello.txt
+       into: hello_txt
+     - path: /local/path/to/world.txt
+       into: world_txt
+    outputs:
+     - from: helloworld_txt
+    steps:
+     - stepname: mergetext
+     - command: cat {{ hello_txt }} {{ world_txt }} > {{ helloworld_txt }}
+       environment:
+         docker_image: ubuntu
+       stepinputs:
+        - from: hello_txt
+        - from: world_txt
+       stepoutputs:
+        - into: helloworld_txt
+          path: helloworld.txt
+
+We can write a "fancy_hello_world" workflow that includes the workflow above:
+
+    name: fancyhelloworld
+    inputs:
+     - path: /local/path/to/hello.txt
+       into: hello_txt
+     - path: /local/path/to/world.txt
+       into: world_txt
+    outputs:
+     - from: helloworld_txt
+    steps:
+     - stepname: hellofancy
+       command: "sed 's/hello/greetings and salutations/' {{ hello_txt }} > {{ salutations_txt }}"
+       environment:
+         docker_image: ubuntu
+       stepinputs:
+        - from: hello_txt
+       stepoutputs:
+        - into: salutations_txt
+          path: salutations.txt
+    - workflow: helloworld@fej892fj32of
+      stepinputs:
+       - from: salutations_txt
+         into: hello_txt
+       - from: helloworld_txt
+         into: helloworld_txt
+    outputs:
+     - from: helloworld_txt
+
 # Feedback
 * Isaac: Allow users to reference files in Loom server by name, not just ID. Copy and Paste of ID's is error prone. 
 
