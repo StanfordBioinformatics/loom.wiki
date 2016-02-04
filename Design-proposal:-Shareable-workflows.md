@@ -17,11 +17,14 @@ Defining workflows with no inputs would also create problems. In cases where sta
 
 # Detailed design - Command line client
 
-loom run {workflow id} #prompts for inputs
-loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
-loom import file /path/to/file.txt
-loom import workflow /path/to/workflow.yaml
-loom export file {file id}
-loom export workflow {file id}
+    loom run {workflow id} #prompts for inputs
+    loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
+    loom import file /path/to/file.txt
+    loom import workflow /path/to/workflow.yaml
+    loom export file {file id}
+    loom export workflow {file id}
 
 # Detailed design - Database models
+
+* Workflow: Describes steps to be run but may exclude some inputs
+* RunRequest: Describes a Workflow and all inputs
