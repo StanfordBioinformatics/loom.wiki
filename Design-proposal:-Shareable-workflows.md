@@ -19,15 +19,18 @@ Defining workflows with no inputs would also create problems. In cases where sta
 
     loom run {workflow id} #prompts for inputs
     loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
-    loom upload /path/to/file.txt
-    loom upload /path/to/file.txt --rename {name}
-    loom upload /path/to/file.txt,path/to/glob.* --rename {name1,name2,name3} # number of names needs to be right
-    loom upload --json path/to/data.json # name defaults to "data"
-    loom download {file, file_array, or other data_object id}
-    loom download {file, file_array, or other data_object id} --rename {local name}
-    loom upload --workflow /path/to/workflow.yaml
-    loom download --workflow {workflow id}
-    # workflow, workflow_run_requests, workflow_runs, workflow_results, 
+    loom upload file /path/to/file.txt
+    loom upload file /path/to/file.txt --rename {name}
+    loom upload file /path/to/file.txt,path/to/glob.* --rename {name1,name2,name3} # number of names needs to be right
+    loom upload json path/to/data.json # name defaults to "data"
+    loom download file {file or file_array}
+    loom download file {file or file_array} --rename {local name}
+    loom download json {json or json_array}
+    loom upload workflow /path/to/workflow.yaml
+    loom download workflow {workflow id}
+    # allow other top-level objects: workflow, workflow_run_requests, workflow_runs, workflow_results
+    loom inspect {obj} {id} # This is like download but it writes summary info to stdout without downloading
+
 # Detailed design - Database models
 
 * Workflow: Describes steps to be run but may exclude some inputs
