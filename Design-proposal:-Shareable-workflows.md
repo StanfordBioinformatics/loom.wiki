@@ -19,11 +19,15 @@ Defining workflows with no inputs would also create problems. In cases where sta
 
     loom run {workflow id} #prompts for inputs
     loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
-    loom import file /path/to/file.txt
-    loom import workflow /path/to/workflow.yaml
-    loom export file {file id}
-    loom export workflow {file id}
-
+    loom upload /path/to/file.txt
+    loom upload /path/to/file.txt --rename {name}
+    loom upload /path/to/file.txt,path/to/glob.* --rename {name1,name2,name3} # number of names needs to be right
+    loom upload --json path/to/data.json # name defaults to "data"
+    loom download {file, file_array, or other data_object id}
+    loom download {file, file_array, or other data_object id} --rename {local name}
+    loom upload --workflow /path/to/workflow.yaml
+    loom download --workflow {workflow id}
+    # workflow, workflow_run_requests, workflow_runs, workflow_results, 
 # Detailed design - Database models
 
 * Workflow: Describes steps to be run but may exclude some inputs
