@@ -15,7 +15,33 @@ Defining workflows with no inputs would also create problems. In cases where sta
 * A request to run an analysis is distinct from defining a workflow, and contains both a workflow and input definitions.
 * Workflows should have user-friendly names and tags (e.g. for versions). The same is true for files. It should be allowed to give a specific version number to lock down what content will be used, or to leave this open.
 
-# Detailed design - Command line client
+# User stories
+
+## Import workflow and run with local files as input
+
+The user has a workflow in a json or yaml text file. She uploads this to the database. A human readable name is assigned either 1) from the --rename commandline argument, 2) from the "name" attribute in the workflow, or 3) from the file name with .yaml or .json truncated, with priority in that order.
+
+    loom upload my_workflow.yaml
+    -> Created workflow my_workflow@a9d62f3dfff35a6d5cf01ca12fb2f692e24a96c2b201b7b6518d97fcfe44d01b
+
+The workflow specifies inputs named "input_1" and "input_2". The user runs the workflow interactively and is prompted to select the inputs.
+
+    loom run my_workflow
+    -> Select id or file path for input_1:
+    ~/data/input1.txt
+    -> Select id or file path for input_2:
+    ~/data/input2.txt
+    Submitted as workflow run request ab83d2839efacc2938afff0...
+
+Alternatively, the user may specify the inputs at the command line as follows to avoid prompts:
+
+    loom run my_workflow --inputs input_1=~/data/input1.txt input2=~/data/input2.txt
+
+Finally, if the user wants to use advanced options such as "rename" 
+
+In all cases above, the file path can be substituted with an input identifier (name, name:tag, name:tag@hash, name@hash, or @hash.) If there is a collision between a file identifier and a local file path, the user will be prompted to select.
+
+# (Obsolete. See user stores) Detailed design - Command line client
 
     loom run {workflow id} #prompts for inputs
     loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
