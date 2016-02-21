@@ -12,10 +12,6 @@ Upload and rename a list of files
 
     loom upload file x.txt y.txt -- rename a.txt b.txt
 
-Upload and rename a list of files and create an array
-
-    loom upload file x.txt y.txt --rename a.txt b.txt
-
 Run a pipeline and assign files
 
     loom run workflowx input1=x.txt input2=y.txt
