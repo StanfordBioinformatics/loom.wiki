@@ -12,7 +12,9 @@ You are welcome to check out anything you want in Loom, but we are providing thi
     * Upload and download files
     * Submit workflow runs
     * Look at workflows, files, and workflow runs from the command line
-    * Launch the browser and look at workflows, files, and workflow runs in a graphical interface
+    * Launch the browser
+* The Loom browser
+    * Look at workflows, files, and workflow runs in a graphical interface
 
 # Instructions
 
