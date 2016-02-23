@@ -23,32 +23,40 @@ These instructions are a starting point. You are encouraged to take the guided w
 ## Installation
 ### pip
 To install loom, first make sure you have pip on your computer
+
     $ pip --version
     pip 7.0.1 from /Users/nhammond/repos/loom/env/lib/python2.7/site-packages (python 2.7)
 
 If you do not have pip, you can follow the instructions here:
+
     https://pip.pypa.io/en/stable/installing/
+
 ### virtualenv
 It is also useful to have virtualenv, which lets you create an isolated python environment for a particular project or software package and its dependencies. However, virtualenv is option and you can install Loom without it.
 
 To see if you have virtualenv:
+
     $ virtualenv --version
     14.0.0
 
 If you need to install it, run:
+
     pip install virtualenv
 
 ### Installing Loom
 Create your virtual environment for Loom (optional):
+
     virtualenv loomenv
     source loomenv/bin/activate
 
 You should see "(loomenv)" in your prompt to indicate that the environment is loaded. You can exit with the "deactivate" command, and re-load by running "source loomenv/bin/activate." Any packages that you install while in this virtual environment will be saved under the "loomenv" directory.
 
 Install loom using pip. This might take a few minutes to run:
+
    pip install loomengine
 
 That's it! Now you should be ready to start using loom. Verify that loom is installed and the command line client is on your path:
+
     $ loom -h
     usage: loom [-h] {run,server,upload,config,test} ...
     
