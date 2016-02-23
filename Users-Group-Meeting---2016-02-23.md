@@ -71,3 +71,33 @@ That's it! Now you should be ready to start using loom. Verify that loom is inst
       -h, --help            show this help message and exit
 
 ## Configuring Loom
+
+The "loom config" command helps you configure loom for various environments. For today, set up loom to run on your own computer with this command:
+
+    loom config local
+
+This will create a settings file in ~/.loom/settings.json
+
+## Starting and stopping the server
+
+To start the Loom server, run this command:
+
+    loom server start
+
+You can verify that the server is running using the status subcommand:
+
+    loom server status
+
+This command will stop the server:
+
+   loom server stop
+
+## Workflows and files
+A workflow is a pattern for analysis to be run. It may have multiple steps. Typically it has one or more inputs that must be assigned at runtime.
+
+To see workflows currently and files currently available, use the command line client:
+
+    loom show workflow
+    loom show file
+
+Currently 
