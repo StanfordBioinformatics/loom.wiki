@@ -21,7 +21,9 @@ You are welcome to check out anything you want in Loom, but we are providing thi
 These instructions are a starting point. You are encouraged to take the guided walk-through presented here, and then play around with Loom in your own way.
 
 ## Installation
+
 ### pip
+
 To install loom, first make sure you have pip on your computer
 
     $ pip --version
@@ -30,6 +32,7 @@ To install loom, first make sure you have pip on your computer
 If you do not have pip, you can follow the instructions here: https://pip.pypa.io/en/stable/installing/.
 
 ### virtualenv
+
 It is also useful to have virtualenv, which lets you create an isolated python environment for a particular project or software package and its dependencies. However, virtualenv is option and you can install Loom without it.
 
 To see if you have virtualenv:
@@ -42,6 +45,7 @@ If you need to install it, run:
     pip install virtualenv
 
 ### Installing Loom
+
 Create your virtual environment for Loom (optional):
 
     virtualenv loomenv
@@ -90,9 +94,10 @@ You can verify that the server is running using the status subcommand:
 
 This command will stop the server:
 
-   loom server stop
+    loom server stop
 
 ## Workflows and files
+
 A workflow is a pattern for analysis to be run. It may have multiple steps. Typically it has one or more inputs that must be assigned at runtime.
 
 To see workflows currently and files currently available, use the command line client:
@@ -100,4 +105,64 @@ To see workflows currently and files currently available, use the command line c
     loom show workflow
     loom show file
 
-Currently 
+You shouldn't see any results now, but check again after uploading data to the server.
+
+Try uploading some material from the "hello world" example. This includes the workflow "hello_world.json", and the input file "hello.txt"
+
+Download these data files from the Loom repository on github.
+* https://raw.githubusercontent.com/StanfordBioinformatics/loom/development/doc/examples/hello_world/hello.txt
+* https://github.com/StanfordBioinformatics/loom/blob/development/doc/examples/hello_world/hello_world.json
+
+Upload to the loom server with these commands:
+    loom upload workflow hello_world.json
+    loom upload file hello.txt
+
+## Data Source Records
+
+TODO
+
+Try using "loom show" again to confirm the files have been uploaded.
+
+## Browser
+
+Launch the browser with this command:
+    loom browser
+
+In the browser, you should be able to see the data objects you inspected with "loom show".
+
+## Identifiers
+
+Notice that both the workflow and the data file have both a name and a hash, i.e.:
+
+* hello.txt@e2971d1d4c307551e4ac6dfe3801838ee2d9537f505c3df459d2e756927dc609
+* hello_world@72b4d4a33551a6651149e6ceb23feabc572e2466573b5f950a948f44de8d7e25
+
+The value before the "@" symbol is a human-readable name, coming from the file name or the workflow name. The value after the "@" symbol is a unique identifier. For workflows and files, the identifier is a hash of contents and therefore universal. You will see the same result if you upload the same data to a loom server on any other system. For workflow run, the unique identifier is a UUID generated at the time the object was created, so this is universally unique for your particular instance of submitting that workflow run at that time. On a different system or at a different time the identifier will be unique and different.
+
+When referring to an object, you can use any of these formats:
+* name
+* ID
+* @ID
+* name@ID
+
+You can also truncate the ID in any of these forms, as long as you use enough characters to differentiate the ID from any other objects in your server.
+
+## Running a workflow
+
+Use the "loom run" command to run a workflow.
+
+Try running the workflow you uploaded earlier:
+
+    loom run hello_world@72b4d4a335
+
+Loom will prompt you for the input called "hello".
+
+    "hello_input": "Enter the 'hello' file"
+    This input is required. Enter a file path or data identifier.
+    > 
+
+Enter the ID for "hello.txt":
+
+    > hello.txt@e2971d1d4
+
+## Cleanup
