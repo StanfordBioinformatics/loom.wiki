@@ -55,7 +55,7 @@ You should see "(loomenv)" in your prompt to indicate that the environment is lo
 
 Install loom using pip. This might take a few minutes to run:
 
-   pip install loomengine
+    pip install loomengine
 
 That's it! Now you should be ready to start using loom. Verify that loom is installed and the command line client is on your path:
 
@@ -68,6 +68,7 @@ That's it! Now you should be ready to start using loom. Verify that loom is inst
         run                 run a pipeline
         server              manage the Loom server
         upload              register and upload files to the Loom server
+        browser             launch the Loom web browser
         config              configure the Loom server
         test                run all unit tests
     
