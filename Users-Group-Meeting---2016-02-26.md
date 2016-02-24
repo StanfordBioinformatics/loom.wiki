@@ -119,7 +119,7 @@ Upload to the loom server with these commands:
 
 ## Data Source Records
 
-When you upload a file, Loom will want to know where it came from. You should see a prompt asking for a text description of exactly where the data came from. This information helps with traceability and reproducibility of results. For testing purposes, though, you are free to leave this information blank.
+When you upload a file, Loom will want to know where it came from. You should see a prompt asking for a text description of exact data source. This information helps with traceability and reproducibility of results. For testing purposes, though, you are free to leave this information blank.
 
 ## Browser
 
