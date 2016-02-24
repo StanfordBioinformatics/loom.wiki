@@ -96,20 +96,19 @@ This command will stop the server:
 
     loom server stop
 
-## Workflows and files
+## Workflows, files, and runs
 
-A workflow is a pattern for analysis to be run. It may have multiple steps. Typically it has one or more inputs that must be assigned at runtime.
+A workflow is a pattern for analysis to be run. It may have multiple steps. Typically it has one or more inputs that must be assigned at runtime. A workflow run is created by pairing a workflow with selected inputs (typically files) and requesting a run (more details below).
 
-To see workflows currently and files currently available, use the command line client:
+To see workflows, files, and runs currently known to the loom server, use the command line client's show command:
 
     loom show workflow
     loom show file
+    loom show run
 
 You shouldn't see any results now, but check again after uploading data to the server.
 
-Try uploading some material from the "hello world" example. This includes the workflow "hello_world.json", and the input file "hello.txt"
-
-Download these data files from the Loom repository on github.
+Try uploading some material from the "hello world" example. This includes the workflow "hello_world.json", and the input file "hello.txt". You can find those files on the Loom repository on github.
 * https://raw.githubusercontent.com/StanfordBioinformatics/loom/development/doc/examples/hello_world/hello.txt
 * https://github.com/StanfordBioinformatics/loom/blob/development/doc/examples/hello_world/hello_world.json
 
@@ -119,16 +118,14 @@ Upload to the loom server with these commands:
 
 ## Data Source Records
 
-TODO
-
-Try using "loom show" again to confirm the files have been uploaded.
+When you upload a file, Loom will want to know where it came from. You should see a prompt asking for a text description of exactly where the data came from. This information helps with traceability and reproducibility of results. For testing purposes, though, you are free to leave this information blank.
 
 ## Browser
 
 Launch the browser with this command:
     loom browser
 
-In the browser, you should be able to see the data objects you inspected with "loom show".
+In the browser, you should be able to see the workflow and the file you just uploaded.
 
 ## Identifiers
 
@@ -145,7 +142,7 @@ When referring to an object, you can use any of these formats:
 * @ID
 * name@ID
 
-You can also truncate the ID in any of these forms, as long as you use enough characters to differentiate the ID from any other objects in your server.
+You can also truncate the ID in any of these forms, as long as you use enough characters to differentiate the ID from any other objects of the same type in your Loom server.
 
 ## Running a workflow
 
@@ -165,4 +162,20 @@ Enter the ID for "hello.txt":
 
     > hello.txt@e2971d1d4
 
+## Other things to try
+
+* Play around with the client to see if there are any methods or options not discussed above. 
+* Try running a workflow by giving a path instead of an ID. 
+* Try specifying the input as a local path instead of an ID when running a workflow. 
+* Try uploading a file and a workflow after altering the contents, so that they are distinct but have the same name.
+* Try uploading a file or workflow whose contents match what is already on the server, but using a different name.
+
 ## Cleanup
+
+If you want to remove Loom for your system, you need to:
+* Delete the virtualenv directory that you created. If you did not use virtualenv, you will need to uninstall from python.
+* Delete the settings directory ~/.loom
+
+## Thank you!
+
+Your participation is an enormous help. Please give us whatever feedback you have, design suggestions, questions, troubles, etc. Talk to Isaac or Nate, or send us an email.
