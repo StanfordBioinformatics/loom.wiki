@@ -42,7 +42,7 @@ To see if you have virtualenv:
 
 If you need to install it, run:
 
-    pip install virtualenv
+    sudo pip install virtualenv
 
 ### Installing Loom
 
