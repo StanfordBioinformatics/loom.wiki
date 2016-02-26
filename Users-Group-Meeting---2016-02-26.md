@@ -122,13 +122,6 @@ Upload to the loom server with these commands:
 
 When you upload a file, Loom will want to know where it came from. You should see a prompt asking for a text description of exact data source. This information helps with traceability and reproducibility of results. For testing purposes, though, you are free to leave this information blank.
 
-## Browser
-
-Launch the browser with this command:
-    loom browser
-
-In the browser, you should be able to see the workflow and the file you just uploaded.
-
 ## Identifiers
 
 Notice that both the workflow and the data file have both a name and a hash, i.e.:
@@ -163,6 +156,13 @@ Loom will prompt you for the input called "hello".
 Enter the ID for "hello.txt":
 
     > hello.txt@e2971d1d4
+
+## Browser
+
+Launch the browser with this command:
+    loom browser
+
+In the browser, you should be able to see the workflow and the file you just uploaded.
 
 ## Other things to try
 
