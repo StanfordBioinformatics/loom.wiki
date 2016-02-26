@@ -114,6 +114,7 @@ Try uploading some material from the "hello world" example. This includes the wo
 * https://github.com/StanfordBioinformatics/loom/blob/development/doc/examples/hello_world/hello_world.json
 
 Upload to the loom server with these commands:
+
     loom upload workflow hello_world.json
     loom upload file hello.txt
 
