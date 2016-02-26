@@ -160,6 +160,7 @@ Enter the ID for "hello.txt":
 ## Browser
 
 Launch the browser with this command:
+
     loom browser
 
 In the browser, you should be able to see the workflow and the file you just uploaded.
