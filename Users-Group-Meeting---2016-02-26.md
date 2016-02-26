@@ -111,7 +111,7 @@ You shouldn't see any results now, but check again after uploading data to the s
 
 Try uploading some material from the "hello world" example. This includes the workflow "hello_world.json", and the input file "hello.txt". You can find those files on the Loom repository on github.
 * https://raw.githubusercontent.com/StanfordBioinformatics/loom/development/doc/examples/hello_world/hello.txt
-* https://github.com/StanfordBioinformatics/loom/blob/development/doc/examples/hello_world/hello_world.json
+* https://raw.githubusercontent.com/StanfordBioinformatics/loom/development/doc/examples/hello_world/hello_world.json
 
 Upload to the loom server with these commands:
 
