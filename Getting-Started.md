@@ -1,6 +1,6 @@
 # Installation
 
-Here we briefly go through the simplest kind of setup to run on your laptop. Moving your analysis isn't much more work, and you can find those details on the page about [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation). You can find more details on installing dependencies and working with virtualenv on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page as well.
+Here we briefly go through the simplest kind of setup to run on your laptop. Moving your analysis to the cloud isn't much more work, and you can find those details on the page about [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation). You can find more details on installing dependencies and working with virtualenv on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page as well.
 
 ## Supported platforms
 Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux but Windows is not yet supported.
