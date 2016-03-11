@@ -18,7 +18,7 @@ Loom remembers anything you ever run and can tell you exactly how each result wa
 Exactly the same workflow can be run on your laptop or on a public cloud service.
 
 ## Open architecture
-Not only is Loom open source and free to use, it uses an inside-out architecture that minimizes lock-in and lets you easily share your results with other people.
+Not only is Loom open source and free to use, it uses an inside-out architecture that minimizes lock-in and lets you easily share your work with other people.
 * Write your results to a traditional filesystem or object store and browse them outside of Loom
 * Publish your tools as Docker images
 * Publish your workflows as simple, human-readable documents
@@ -29,7 +29,7 @@ Not only is Loom open source and free to use, it uses an inside-out architecture
 How many times do you really need to run the same analysis on the same inputs? Loom knows which steps in your workflow have already been run and seamlessly integrates previous results with the current run, while still maintaining data provenance and traceability.
 
 ## Graphical user interface
-While you may want to automate your analysis from the command line, a graphical user interface is invaluable for browsing results and keeping track of your workflows and results.
+While you may want to automate your analysis from the command line, a graphical user interface is invaluable for browsing workflows and results and keeping an eye on current runs.
 
 ## Security and compliance
 Loom is designed with clinical compliance in mind.
