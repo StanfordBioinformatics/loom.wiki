@@ -28,7 +28,8 @@ You should now be able to initialize loom, start the server, and see Loom in you
 
 Here is a simple workflow that you use to get familiar with Loom. This workflow is called "hello_world". As an input, it takes one file that contains your version of "hello". In the first step, it writes the word "world" to a file. In the second step, it takes the workflow input file and joins it with the "world" file. The result is the output of the workflow.
 
-To run this 
+To run this workflow:
+
 1. Open a file called "hello_world.json", and copy and paste the text above into the file.
 2. Create a file called "hello.txt" that cantains your version of saying "hello".
 3. Upload and execute the workflow as follows:
@@ -41,11 +42,13 @@ To run this
 ## Shutdown
 
 To stop the Loom server, run this command:
+
     loom server stop
 
 You can exit the virtual environment by closing the terminal, or like this:
+
     deactivate
 
 To remove Loom from your system, delete the virtualenv folder where Loom and its dependencies are installed. (Warning! If you are running with default local settings, this command will delete the Loom database.)
-    rm -r loom-env/
 
+    rm -r loom-env/
