@@ -6,12 +6,14 @@ Here we briefly go through the simplest kind of setup to run on your laptop. Mov
 Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux but Windows is not yet supported.
 
 ## Prerequisites
+
 * Docker
 * Python 2.7-2.x
 * pip
 * virtualenv
 
 ## Installation
+
     virtualenv loom-env
     source loom-env/bin/activate
     pip install loomengine
@@ -33,10 +35,13 @@ To run this workflow:
 1. Open a file called "hello_world.json", and copy and paste the text above into the file.
 2. Create a file called "hello.txt" that cantains your version of saying "hello".
 3. Upload and execute the workflow as follows:
+
     loom run hello_world.json
+
 4. When prompted, enter the path to "hello.txt"
 5. You will also be prompted to write a record of where this file came from. You might want to enter your name and a short description, or you can leave the field blank.
 6. Check out the status of the run and results in the browser. To open the browser, type:
+
     loom browser
  
 ## Shutdown
