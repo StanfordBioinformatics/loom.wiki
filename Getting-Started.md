@@ -1,6 +1,6 @@
 # Installation
 
-Here we briefly go through the simplest kind of setup to run on your laptop. Moving your analysis isn't much more work, and you can find those details on the page about [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation). You can more details on installing dependencies and working with virtualenv on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page as well.
+Here we briefly go through the simplest kind of setup to run on your laptop. Moving your analysis isn't much more work, and you can find those details on the page about [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation). You can find more details on installing dependencies and working with virtualenv on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page as well.
 
 ## Supported platforms
 Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux but Windows is not yet supported.
@@ -23,4 +23,29 @@ You should now be able to initialize loom, start the server, and see Loom in you
     loom server start
     # follow the prompts to initialize the database
     loom browser
+
+## Running a workflow
+
+Here is a simple workflow that you use to get familiar with Loom. This workflow is called "hello_world". As an input, it takes one file that contains your version of "hello". In the first step, it writes the word "world" to a file. In the second step, it takes the workflow input file and joins it with the "world" file. The result is the output of the workflow.
+
+To run this 
+1. Open a file called "hello_world.json", and copy and paste the text above into the file.
+2. Create a file called "hello.txt" that cantains your version of saying "hello".
+3. Upload and execute the workflow as follows:
+    loom run hello_world.json
+4. When prompted, enter the path to "hello.txt"
+5. You will also be prompted to write a record of where this file came from. You might want to enter your name and a short description, or you can leave the field blank.
+6. Check out the status of the run and results in the browser. To open the browser, type:
+    loom browser
+ 
+## Shutdown
+
+To stop the Loom server, run this command:
+    loom server stop
+
+You can exit the virtual environment by closing the terminal, or like this:
+    deactivate
+
+To remove Loom from your system, delete the virtualenv folder where Loom and its dependencies are installed. (Warning! If you are running with default local settings, this command will delete the Loom database.)
+    rm -r loom-env/
 
