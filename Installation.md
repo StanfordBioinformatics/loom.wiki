@@ -51,6 +51,7 @@ Run tests to verify installation:
     loom test
 
 ## Ubuntu setup of loom
+
     bash
     wget --no-check-certificate https://pypi.python.org/packages/source/s/setuptools/setuptools-1.4.2.tar.gz
     tar -xf setuptools-1.4.2.tar.gz 
@@ -58,38 +59,18 @@ Run tests to verify installation:
     wget https://raw.githubusercontent.com/pypa/pip/master/contrib/get-pip.py
     sudo python get-pip.py
     sudo pip install virtualenv
-    
-    sudo mkdir /usr/local/lib/loom
-    cd /usr/local/lib/loom
-    git clone https://github.com/StanfordBioinformatics/loom.git
-    
-    virtualenv --no-site-packages env
-    source env/bin/activate
-    pip install -r loom/master/requirements.txt
-    export RACK_ENV=development # For testing only! Not safe for production
-    loom/master/manage.py migrate
-    loom/bin/run_all_tests
 
-## non-default settings
-To write the default settings to file, run:
-
-    bin/loomserver savesettings
-
-Then edit the file ~/.loom/settings.json. Any changes you make there will be used when the server starts.
-
-For example, you may wish to change the LOG_LEVEL to 'DEBUG'.
+    # Then follow setup instructions above    
 
 ## nginx web server
+
 Loosely following this guide:
 
 http://epicserve-docs.readthedocs.org/en/latest/django/ubuntu-server-django-guide.html
 
 After installing loom, start it (on gunicorn) like this:
 
-    cd /usr/local/lib/loom/loom/bin
-    ./loomserver start
-
-Through the Azure user portal, enable the HTTP endpoint on the VM (HTTP, port 80, TCP protocol).
+    loomserver start
 
 Then set up nginx:
 
@@ -123,4 +104,5 @@ Enable the site:
     sudo /etc/init.d/nginx restart
 
 ## Production installation
+
 Review the [Django deployment checklist](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/).
