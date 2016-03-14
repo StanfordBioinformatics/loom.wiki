@@ -39,6 +39,8 @@ You should now be able to initialize loom, start the server, and see Loom in you
     # When the terminal prompts you, type "yes" to initialize the database
     loom browser # Open Loom in your web browser
 
+For more information about the command line client, use the "-h" option, or check out the (client commands)[https://github.com/StanfordBioinformatics/loom/wiki/Client-commands] page.
+
 ## Running a workflow
 
 Here is a simple workflow that you use to get familiar with Loom. This workflow is called "hello_world". As an input, it takes one file that contains your version of "hello". In the first step, it writes the word "world" to a file. In the second step, it takes the workflow input file and joins it with the "world" file, and that file is assigned as the workflow output.
