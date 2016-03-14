@@ -1,14 +1,14 @@
 # Installation
 
-Here we briefly go through the simplest kind of setup to run on your laptop. Moving your analysis to the cloud isn't much more work, and you can find those details on the page about [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation). You can find more details on installing dependencies and working with virtualenv on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page as well.
+Here we describe the simplest kind of setup to run on your laptop. Moving your analysis to the cloud isn't much more work, and you can find those details on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page, along with more information about installing dependencies and working with virtualenv.
 
 ## Supported platforms
-Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux but Windows is not yet supported.
+Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux, but Windows is not yet supported.
 
 ## Prerequisites
 
 * Docker
-* Python 2.7-2.x
+* Python >= 2.7 < 3.x
 * pip
 * virtualenv
 
@@ -53,6 +53,8 @@ To stop the Loom server, run this command:
 You can exit the virtual environment by closing the terminal, or like this:
 
     deactivate
+
+## Uninstall
 
 To remove Loom from your system, delete the virtualenv folder where Loom and its dependencies are installed. (Warning! If you are running with default local settings, this command will delete the Loom database.)
 
