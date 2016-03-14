@@ -15,7 +15,7 @@ Here we give a very brief guide of the installation process for local, private u
 
 ## Supported platforms
 
-Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux, but Windows is not yet supported.
+Currently Loom is tested on Mac OS X, and it is expected to run on most flavors of Linux. Windows is not yet supported.
 
 ## Prerequisites
 
