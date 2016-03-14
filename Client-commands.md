@@ -1,35 +1,37 @@
-#Managing the server
-##Starting and stopping the server
-To launch the server with default settings:
+# Loom command line client
 
-    bin/loomserver start
+To view a full listing of subcommands and options, run "loom -h" or "loom [subcommand] -h".
 
-To stop the server:
+## Configuring the Loom server with default settings for running locally:
 
-    bin/loomserver stop
+    loom config local
 
-To check the server status:
+## Starting, stopping, and checking status of the server
 
-    bin/loomserver status
+    loom server start
+    loom server stop
+    loom server status
 
-##Managing settings
-To apply custom settings
+## Uploading a workflow without running
 
-    bin/loomserver start --settings settingsfile.json
+    loom upload workflow my_workflow.json # or yaml
 
-To save the current settings as default:
+## Uploading a file
 
-    bin/loomserver savesettings
+    loom upload file my_file.txt
 
-This will create a file in ~/.loom/settings.json. The server will default to these settings if the file exists, and if the --settings flag is not used.
+## Running a workflow
 
-To clear the saved default settings:
+    loom run workflow_id
 
-    bin/loomserver clearsettings
+Here workflow_id may be a local path, a workflow name, a workflow ID, or an identifier in name@id format.
 
-This will delete the settings file from ~/.loom
+## Inspecting files, workflows, and runs on the server
 
-#Running jobs
-To submit a pipeline run request, where the pipeline and its elements are contained in 1 or more json files:
+    loom show files
+    loom show workflows
+    loom show runs
 
-    bin/loomrun input1.json input2.json
+    loom show file file_name_or_id
+    loom show workflow workflow_name_or_id
+    loom show run run_name_or_id
