@@ -34,10 +34,10 @@ Currently Loom is tested on Mac OS X, and it is expected to run on most flavors 
 
 You should now be able to initialize loom, start the server, and see Loom in your browser.
 
-    loom config local
-    loom server start
-    # follow the prompts to initialize the database
-    loom browser
+    loom config local # Configure Loom with the default local options
+    loom server start # Launch the Loom server. This runs locally on your desktop in the background.
+    # When the terminal prompts you, type "yes" to initialize the database
+    loom browser # Open Loom in your web browser
 
 ## Running a workflow
 
