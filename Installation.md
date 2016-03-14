@@ -25,10 +25,12 @@
 * Docker
 * git
 
-    git clone -b development https://github.com/StanfordBioinformatics/loom.git
-    virtualenv loom-env
-    source loom-env/bin/activate
-    pip install -e loom/
+```
+git clone -b development https://github.com/StanfordBioinformatics/loom.git
+virtualenv loom-env
+source loom-env/bin/activate
+pip install -e loom/
+```
 
 ## System-wide installation (not recommended)
 
