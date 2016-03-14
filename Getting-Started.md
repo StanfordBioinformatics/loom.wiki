@@ -89,7 +89,7 @@ Here is a simple workflow that you use to get familiar with Loom. This workflow 
 
 To run this workflow:
 
-1. Open a file called "hello_world.json", and copy and paste the text above into the file.
+1. Open a file called "hello_world.yaml", and copy and paste the text above into the file. (JSON format is also ok.)
 
 2. Create a file called "hello.txt" that contains the word "hello" or your own personalized of greeting.
 
@@ -107,7 +107,9 @@ To run this workflow:
 
 ## Reviewing results
 
-Loom just did a bunch of things behind the scenes to run your "hello world" workflow. First, it uploaded the workflow. If you want to see a list of workflows currently in your Loom server, type:
+Loom just did a bunch of things behind the scenes to run your "hello world" workflow. First, it uploaded the workflow and the input file. It recorded them in the database and attached any notes you provided about the file's provenance. Loom also broke the workflow into its individual steps and determined what order they should be run in based on the inputs and outputs. It executed the steps in order, running each in its designated Docker container and then uploading results to the server and registering them in the database.
+
+Let's take a look through the artifacts this run created. If you want to see a list of workflows currently in your Loom server, type:
 
     loom show workflows
 
@@ -115,7 +117,13 @@ You should see something like this:
 
     Workflow: hello_world@51640ae9e56116475ca76fa0a524e3ceacf868fcc43ec8a72e19bcaa4935dc77
 
-That identifier is a unique hash of the contents of your workflow, so even if you send this workflow to another Loom server it will have the same ID. You can refer a workflow by name, "hello_world", but that name may not be unique. You can also use the identifier "@51640ae9e56116475ca76fa0a524e3ceacf868fcc43ec8a72e19bcaa4935dc77" to make sure there is no chance of ambiguity. A good compromise on human readability and non-ambiguity is to use both, like this: "hello_world@51640ae9e56116475ca76fa0a524e3ceacf868fcc43ec8a72e19bcaa4935dc77".
+That identifier is a unique hash of the contents of your workflow, so even if you send this workflow to another Loom server it will have the same ID. You can refer a workflow by name, "hello_world", but that name may not be unique. You can also use the identifier 
+
+    @51640ae9e56116475ca76fa0a524e3ceacf868fcc43ec8a72e19bcaa4935dc77
+
+to make sure there is no chance of ambiguity. A good compromise on human readability and non-ambiguity is to use both, like this:
+ 
+    hello_world@51640ae9e56116475ca76fa0a524e3ceacf868fcc43ec8a72e19bcaa4935dc77
 
 Try checking a detailed view of just that workflow. Truncate the ID if you want. This works as long as you have enough letters to disambiguate with any other workflows.
 
