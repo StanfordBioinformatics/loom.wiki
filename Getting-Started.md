@@ -89,6 +89,8 @@ Here is a simple workflow that you use to get familiar with Loom. This workflow 
           to_channel: "hello_world_out"
 ```
 
+You can find more about the workflow schema [here](https://github.com/StanfordBioinformatics/loom/wiki/Workflow-description-schema).
+
 To run this workflow:
 
 1. Open a file called "hello_world.yaml", and copy and paste the text above into the file. (JSON format is also ok.)
