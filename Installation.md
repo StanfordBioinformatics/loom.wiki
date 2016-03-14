@@ -1,12 +1,16 @@
 # Installation instructions   
+
 ## Installing from pip using virtualenv (recommended)
+
 ### Requirements
+
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
 * virtualenv # use 'pip install virtualenv' to install
 * Docker
 
 ### Installation steps
+
     virtualenv loom-env
     source loom-env/bin/activate
     pip install loomengine
@@ -14,6 +18,7 @@
 
 ## Installation with editable git repository
 ### Requirements
+
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
 * virtualenv # use 'pip install virtualenv' to install
