@@ -11,7 +11,7 @@ Moving your analysis to the cloud isn't much more work, and you can find those d
 
 # Installation
 
-Here we give a very brief guide of the installation process for local, private use. For more details about installing dependencies and working with virtualenv, and for other configurations, see the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
+Here we give a very brief guide of the installation process for local, private use. For more details about installing dependencies and working with virtualenv, and for other types of configuration, see the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
 
 ## Supported platforms
 
