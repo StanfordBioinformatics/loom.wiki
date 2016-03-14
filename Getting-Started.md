@@ -35,13 +35,13 @@ Currently Loom is tested on Mac OS X, and it is expected to run on most flavors 
 You should now be able to initialize loom, start the server, and see Loom in your browser.
 
     loom config local # Configure Loom with the default local options
-    loom server start # Launch the Loom server. This runs locally on your desktop in the background.
+    loom server start # Launch the Loom server. This will run in the background on your desktop
     # When the terminal prompts you, type "yes" to initialize the database
     loom browser # Open Loom in your web browser
 
 ## Running a workflow
 
-Here is a simple workflow that you use to get familiar with Loom. This workflow is called "hello_world". As an input, it takes one file that contains your version of "hello". In the first step, it writes the word "world" to a file. In the second step, it takes the workflow input file and joins it with the "world" file. The result is the output of the workflow.
+Here is a simple workflow that you use to get familiar with Loom. This workflow is called "hello_world". As an input, it takes one file that contains your version of "hello". In the first step, it writes the word "world" to a file. In the second step, it takes the workflow input file and joins it with the "world" file, and that file is assigned as the workflow output.
 
 ```
 ---
