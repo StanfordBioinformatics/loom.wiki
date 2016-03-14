@@ -148,11 +148,11 @@ Finally, the workflow run is a separate type of object, representing an executio
 
 Unlike files and workflows, runs are not identified by a hash of their contents. Rather, this identifier is a UUID that is randomly generated and is globally unique for all practical purposes.
 
-If you want to download a workflow or a file, use the "loom download" command. You can download a workflow in the same way.
+If you want to download a file, use the "loom download" command. You can download a workflow similarly.
 
     loom download file hello_world.txt@46a0069
 
-Mine contains this text:
+Mine final result contains this text:
 
 ```
 hello
@@ -174,3 +174,7 @@ You can exit the virtual environment by closing the terminal, or like this:
 To remove Loom from your system, delete the virtualenv folder where Loom and its dependencies are installed. (Warning! If you are running with default local settings, this command will delete the Loom database.)
 
     rm -r loom-env/
+
+You can also remove the working directory where Loom stored files and logs
+
+    rm -r ~/working_dir
