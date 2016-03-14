@@ -39,6 +39,10 @@ Loom is built for the kind of workflows that bioinformaticians run -- multi-step
 
 Loom is scalable and supports individual analysts or large institutions.
 
+# Get started
+
+Check out our [getting started guide](https://github.com/StanfordBioinformatics/loom/wiki/Getting-Started) and give Loom a try.
+
 # What is the current status?
 
 Loom is under active development. To get involved, contact nhammond@stanford.edu
