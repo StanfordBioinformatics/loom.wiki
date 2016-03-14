@@ -1,5 +1,5 @@
 # Installation instructions   
-## Using virtualenv (recommended)
+## Installing from pip using virtualenv (recommended)
 ### Requirements
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
@@ -7,28 +7,41 @@
 * Docker
 
 ### Installation steps
-    mkdir loom
-    cd loom
-    virtualenv env
-    source env/bin/activate
+    virtualenv loom-env
+    source loom-env/bin/activate
+    pip install loomengine
+    loom config local
+
+## Installation with editable git repository
+### Requirements
+* python >= 2.7 < 3.x
+* pip # http://pip.readthedocs.org/en/stable/installing/
+* virtualenv # use 'pip install virtualenv' to install
+* Docker
+* git
+
     git clone -b development https://github.com/StanfordBioinformatics/loom.git
-    pip install -r loom/master/requirements.txt
-    add these settings to your .bash_profile (or other startup script):
-        export RACK_ENV=development
-        export PYTHONPATH={path to loom, e.g. ~/repos/loom}:$PYTHONPATH
-    loom/master/manage.py migrate
+    virtualenv loom-env
+    source loom-env/bin/activate
+    pip install -e loom/
 
 ## System-wide installation (not recommended)
-    git clone -b development https://github.com/StanfordBioinformatics/loom.git
-    pip install -r loom/master/requirements.txt # may require sudo
 
-## loom configuration
-### Development environment
-* Set RACK_ENV=development in your bash initialization script.
+### Requirements
+* python >= 2.7 < 3.x
+* pip
+* Docker
+
+### Installation instructions
+    sudo pip install loomengine
+    sudo loom config local
+    sudo loom start
 
 ## Tests
-To test installation, run tests
-    loom/bin/run_all_tests
+
+Run tests to verify installation:
+
+    loom test
 
 ## Ubuntu setup of loom
     bash
