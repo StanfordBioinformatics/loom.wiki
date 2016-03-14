@@ -11,6 +11,8 @@ Moving your analysis to the cloud isn't much more work, and you can find those d
 
 # Installation
 
+Here we give a very brief guide of the installation process for local, private use. For more details about installing dependencies and working with virtualenv, and for other configurations, see the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
+
 ## Supported platforms
 
 Currently Loom is tested on Mac OS X. It is expected to run on most flavors of Linux, but Windows is not yet supported.
@@ -27,8 +29,6 @@ Currently Loom is tested on Mac OS X. It is expected to run on most flavors of L
     virtualenv loom-env
     source loom-env/bin/activate
     pip install loomengine
-
-For more details about installing dependencies and working with virtualenv, see the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
 
 ## Running Loom
 
