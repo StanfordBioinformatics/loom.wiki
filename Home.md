@@ -1,7 +1,7 @@
 # What is Loom?
 Loom is a platform-independent tool to create, execute, track, and share workflows.
 
-# What makes Loom different?
+# Why use Loom?
 
 ## Ease of use
 Loom runs out-of-the-box locally or in the cloud.
@@ -35,6 +35,7 @@ While you may want to automate your analysis from the command line, a graphical 
 Loom is designed with clinical compliance in mind.
 
 # Who needs Loom?
+
 Loom is built for the kind of workflows that bioinformaticians run -- multi-step analyses with large data files passed between steps. But nothing about Loom is specific to bioinformatics.
 
 Loom is scalable and supports individual analysts or large institutions.
