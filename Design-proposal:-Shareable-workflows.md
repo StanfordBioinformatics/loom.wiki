@@ -55,23 +55,3 @@ The workflow specifies inputs named "input_1" and "input_2". The user runs the w
     input2.txt@a9d62f3df
     -> Submitted as workflow run request ab83d2839efacc2938afff0...
 
-# (Obsolete. See user stores) Detailed design - Command line client
-
-    loom run {workflow id} #prompts for inputs
-    loom run {workflow id} --inputs {/path/to/inputs.yaml|json} 
-    loom upload file /path/to/file.txt
-    loom upload file /path/to/file.txt --rename {name}
-    loom upload file /path/to/file.txt,path/to/glob.* --rename {name1,name2,name3} # number of names needs to be right
-    loom upload json path/to/data.json # name defaults to "data"
-    loom download file {file or file_array}
-    loom download file {file or file_array} --rename {local name}
-    loom download json {json or json_array}
-    loom upload workflow /path/to/workflow.yaml
-    loom download workflow {workflow id}
-    # allow other top-level objects: workflow, workflow_run_requests, workflow_runs, workflow_results
-    loom inspect {obj} {id} # This is like download but it writes summary info to stdout without downloading
-
-# Detailed design - Database models
-
-* Workflow: Describes steps to be run but may exclude some inputs
-* RunRequest: Describes a Workflow and all inputs
