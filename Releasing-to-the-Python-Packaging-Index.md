@@ -11,5 +11,6 @@ Mostly following these instructions: http://python-packaging-user-guide.readthed
   - Note: PyPI will only let you upload a given version number once, so use post-release version numbers to reupload packaging/metadata changes with no code changes
 7. From root of Loom repo:
 
-    python setup.py sdist
-    twine upload dist/loomengine-<version>.tar.gz
+    `python setup.py sdist`
+
+    `twine upload dist/loomengine-<version>.tar.gz`
