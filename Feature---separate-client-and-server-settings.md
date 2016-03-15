@@ -6,7 +6,7 @@ A worker, meanwhile, uses an entirely different strategy. When it is started, it
 
 # Proposed strategy for handling settings
 
-In the running state, the authoritative version of settings should be in the server's database. The client should have a bare minimum of settings required to connect to the server, and retrieve all other settings needed from the server at the time the settings are needed. The worker should continue its current strategy of retrieving settings from the server. The server should allow settings to be updated real time as much as possible--e.g. to change default directories.
+In the running state, the authoritative version of settings should be in the server's database. The client should have only those settings required to connect to the server, and retrieve all other settings needed from the server at the time the settings are needed. The worker should continue its current strategy of retrieving settings from the server. The server should allow settings to be updated real time as much as possible--e.g. to change default directories.
 
 # Use cases
 
