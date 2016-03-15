@@ -13,6 +13,10 @@ A WorkflowInput may be of type DefiniteWorkflowInput or IndefiniteWorkflowInput
 ### Definite input
 A definite input specifies an input by identifier. It is not meant to be specified by the user.
 
+* type: string ("file", "file_array", "string", "string_array", "boolean", "boolean_array", "integer", "integer_array")
+* value: type depends on the value of _type_. string, boolean, integer, or list.
+* into: string
+
 ### Indefinite input
 An indefinite input requires the user to select an input at run time.
 
