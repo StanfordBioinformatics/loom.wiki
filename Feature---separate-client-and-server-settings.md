@@ -12,7 +12,7 @@ In the running state, the authoritative version of settings should be in the ser
 
 ## Use case 1: On server startup, the user wishes to apply defaults for running a server locally
 
-    loom server start local
+    loom server start --local
 
 This will:
 
@@ -21,7 +21,7 @@ This will:
 
 ## Use case 2: On server startup, the user wishes to apply defaults for running a server on google cloud
 
-    loom server start google-cloud-platform
+    loom server start --google-cloud-platform
 
 This will
 
@@ -39,10 +39,10 @@ The behavior is controlled by the settings file provided.
 
 ## Use case 4: A server is running, and several different people want to connect with a remote client
 
-A user with access goes to the browser and sends invitations by email. If Loom is configured for email, it sends an email directly. Otherwise it provides text for the user to send to a newly invited user. The text includes an account activation link. On the account activation page, the user finds instructions to download client settings and instructions to place them in ~/.loom/. New user receives email, clicks activation link, downloads settings, installs and runs Loom client.
+A user with access goes to the browser and sends invitations by email. Loom sends an email to the user with a link to configure their account. It also instructs the user to download client settings.
 
 ## Use case 5. A user wants to stop the server when it is not in use and bring it up again when needed. The database should persist.
 
-
-5. A user wants to migrate a server to a new host and preserve old settings and connect to the same database
-6. A user wants to migrate the database to a new host
+loom settings export
+loom server stop
+loom server start --custom_settings loom_server_settings.json
