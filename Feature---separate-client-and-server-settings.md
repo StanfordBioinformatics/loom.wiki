@@ -42,7 +42,8 @@ The behavior is controlled by the settings file provided.
 A user with access goes to the browser and sends invitations by email. Loom sends an email to the user with a link to configure their account. It also instructs the user to download client settings.
 
 ## Use case 5. A user wants to stop the server when it is not in use and bring it up again when needed. The database should persist.
-
+```
 loom settings export
 loom server stop
 loom server start --custom_settings loom_server_settings.json
+```
