@@ -12,7 +12,7 @@ In the running state, the authoritative version of settings should be in the ser
 
 ## Use case 1: On server startup, the user wishes to apply defaults for running a server locally
 
-    loom server start --local
+    loom server start --settings local
 
 This will:
 
@@ -21,7 +21,7 @@ This will:
 
 ## Use case 2: On server startup, the user wishes to apply defaults for running a server on google cloud
 
-    loom server start --google-cloud-platform
+    loom server start --settings gcloud
 
 This will
 
@@ -33,7 +33,7 @@ This will
 
 ## Use case 3: On server startup, the user wishes to apply custom settings
 
-    loom server start --settings my_settings.json
+    loom server start --settings-file my_settings.json
 
 The behavior is controlled by the settings file provided.
 
@@ -43,7 +43,8 @@ A user with access goes to the browser and sends invitations by email. Loom send
 
 ## Use case 5. A user wants to stop the server when it is not in use and bring it up again when needed. The database should persist.
 ```
-loom settings export
 loom server stop
-loom server start --custom_settings loom_server_settings.json
+loom server start
 ```
+On stop, Loom writes server settings to ~/.loom/server_settings_[timestamp].json
+On start, Loom defaults to the newest server_settings file in the ~/.loom directory.
