@@ -46,5 +46,4 @@ A user with access goes to the browser and sends invitations by email. Loom send
 loom server stop
 loom server start
 ```
-On stop, Loom writes server settings to ~/.loom/server_settings_[timestamp].json
-On start, Loom defaults to the newest server_settings file in the ~/.loom directory.
+On stop, Loom writes server settings to ~/.loom/server_settings_[timestamp].json. On start, Loom defaults to the newest server_settings file in the ~/.loom directory.
