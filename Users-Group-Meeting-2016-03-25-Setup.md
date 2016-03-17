@@ -19,9 +19,8 @@ loom test
 ```
 5. Start the Nginx server
 
-    sudo apt-get install nginx
-
 Configure and enable the nginx site as described [here](https://github.com/StanfordBioinformatics/loom/wiki/Installation#nginx-web-server)
 
-    sudo service nginx start
+Test the site in your browser with the public IP for the VM.
+
 
