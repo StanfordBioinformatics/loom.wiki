@@ -211,3 +211,12 @@ Here are the basic steps (but feel free to improvise):
 3. Use the loom client to run the workflow with your input file. The instructions are deliberately vague because there are a number of paths to complete this step. You can start with the help menu by typing "loom -h".
 4. Use the "loom" client to download your results file.
 
+## Cleanup
+
+If you want to remove Loom for your system, you need to:
+* Delete the virtualenv directory that you created (probably "loomenv"). If you did not use virtualenv, you will need to uninstall from python.
+* Delete the settings directory ~/.loom
+
+## Thank you!
+
+Your participation is an enormous help. Please give us whatever feedback you have, design suggestions, questions, troubles, etc. Talk to Isaac or Nate, or send us an email.
