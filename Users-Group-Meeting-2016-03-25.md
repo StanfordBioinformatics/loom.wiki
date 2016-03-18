@@ -49,21 +49,25 @@ Install loom using pip. This might take a few minutes to run:
 
 That's it! Now you should be ready to start using loom. Verify that loom is installed and the command line client is on your path:
 
-    $ loom -h
-    usage: loom [-h] {run,server,upload,config,test} ...
-    
-    positional arguments:
-      {run,server,upload,config,test}
-                            select a subcommand
-        run                 run a pipeline
-        server              manage the Loom server
-        upload              register and upload files to the Loom server
-        browser             launch the Loom web browser
-        config              configure the Loom server
-        test                run all unit tests
-    
-    optional arguments:
-      -h, --help            show this help message and exit
+```
+$ loom -h
+usage: loom [-h] {run,server,upload,download,show,config,browser,test} ...
+
+positional arguments:
+  {run,server,upload,download,show,config,browser,test}
+                        select a subcommand
+    run                 run a workflow
+    server              manage the Loom server
+    upload              upload files or other data to the Loom server
+    download            download files or other data from the Loom server
+    show                query and show data objects from the Loom server
+    config              configure the Loom server
+    browser             launch the Loom web browser
+    test                run all unit tests
+
+optional arguments:
+  -h, --help            show this help message and exit
+```
 
 ## Configuring Loom
 
