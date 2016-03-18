@@ -34,6 +34,22 @@ If you need to install it, run:
 
     sudo pip install virtualenv
 
+### gcloud
+
+You can install gcloud with these steps. For more details, go [here](https://cloud.google.com/sdk/).
+
+```
+curl https://sdk.cloud.google.com | bash
+# follow all prompts
+exec -l $SHELL
+gcloud init
+gcloud auth login
+```
+
+### Storage access
+
+Make sure you are added to the storage bucket that Loom is using. Ask Nathan or Isaac.
+
 ### Installing Loom
 
 Create your virtual environment for Loom (optional):
