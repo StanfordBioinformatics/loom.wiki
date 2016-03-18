@@ -73,5 +73,9 @@ Create the default configuration file like this:
 
     loom config gcloud
 
-This creates the file ~/.loom/settings.json. Open and edit the file, and make the following changes:
+This creates the file ~/.loom/settings.json. Open and edit the file, and make the following changes, under the section "GOOGLE_CLOUD_CLIENT_SETTINGS":
+
+"BUCKET_ID": "gbsc-gcp-project-scgs-dev-group",
+"MASTER_URL_FOR_CLIENT": "http://?.?.?.?",
+"PROJECT_ID": "gbsc-gcp-project-scgs-dev",
 
