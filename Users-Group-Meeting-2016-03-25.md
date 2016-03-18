@@ -85,6 +85,12 @@ This creates the file ~/.loom/settings.json. Open and edit the file, and make th
 
 As a starting point, you can use the example workflow below. The YAML and JSON versions are the same -- use whichever format is more familiar to you.
 
+This example uses an input file "hello.txt". It appends the text " world" and writes the result to the file "world.txt".
+
+Feel free to modify the example as much as you like and run different versions.
+
+You will be sharing the server with other users, so it is a good idea to change the "workflow_name" to something unique to you.
+
 _hello_world.json_
 
 ```
@@ -196,16 +202,12 @@ _hello_world.yaml_
           to_channel: "hello_world_out"
 ```
 
-You will be sharing the server with other users, so it is a good idea to change the "workflow_name" to something unique to you.
-
-This example uses an input file "hello.txt". It appends the text " world" and writes the result to the file "world.txt".
-
-Feel free to modify the example as much as you like and run different versions.
+## Running the workflow
 
 Here are the basic steps (but feel free to improvise):
 
-1. Create the workflow "hello_world.yaml" or "hello_world.json"
-2. Create the input file "hello.txt"
+1. Create the workflow "hello_world.yaml" or "hello_world.json".
+2. Create the input file "hello.txt".
 3. Use the loom client to run the workflow with your input file. The instructions are deliberately vague because there are a number of paths to complete this step. You can start with the help menu by typing "loom -h".
-4. Download your results file.
+4. Use the "loom" client to download your results file.
 
