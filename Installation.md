@@ -53,6 +53,7 @@ Run tests to verify installation:
 ## Ubuntu setup of loom
 
     bash
+    sudo apt-get install build-essential libssl-dev libffi-dev python-dev # Dependencies for gcloud
     wget --no-check-certificate https://pypi.python.org/packages/source/s/setuptools/setuptools-1.4.2.tar.gz
     tar -xf setuptools-1.4.2.tar.gz 
     sudo python setuptools-1.4.2/setup.py install
