@@ -90,7 +90,7 @@ optional arguments:
   -h, --help            show this help message and exit
 ```
 
-## Configuring Loom
+### Configuring Loom
 
 The "loom config" command helps you configure loom for various environments. We are going to start with the default Google Cloud configuration and modify it to connect to a running Loom server:
 
