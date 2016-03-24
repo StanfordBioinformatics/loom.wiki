@@ -8,9 +8,10 @@ You are welcome to check out anything you want in Loom, but we are providing thi
 * Running workflows on a remote server
 
 # Instructions
-_Administrator setup instructions can be found [here](https://github.com/StanfordBioinformatics/loom/wiki/Users-Group-Meeting-2016-03-25-Setup)._
 
 ## Installation
+
+_Administrator setup instructions can be found [here](https://github.com/StanfordBioinformatics/loom/wiki/Users-Group-Meeting-2016-03-25-Setup)._
 
 ### pip
 
