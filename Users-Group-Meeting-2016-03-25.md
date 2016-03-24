@@ -51,6 +51,10 @@ gcloud auth login
 
 Make sure you are added to the storage bucket that Loom is using. Ask Nathan or Isaac.
 
+### Google login
+
+Being logged into multiple google accounts in your browser can cause an error if you want to download files from the browser. To remedy this, log out of any Google accounts that do not have access to the storage bucket used for this demo.
+
 ### Installing Loom
 
 Create your virtual environment for Loom (optional):
@@ -98,7 +102,7 @@ This creates the file ~/.loom/settings.json. Open and edit the file, and make th
 
 ```
 "BUCKET_ID": "gbsc-gcp-project-scgs-dev-group",
-"MASTER_URL_FOR_CLIENT": "http://?.?.?.?",
+"MASTER_URL_FOR_CLIENT": "http://146.148.57.19",
 "PROJECT_ID": "gbsc-gcp-project-scgs-dev",
 ```
 
@@ -106,11 +110,7 @@ This creates the file ~/.loom/settings.json. Open and edit the file, and make th
 
 As a starting point, you can use the example workflow below. The YAML and JSON versions are the same -- use whichever format is more familiar to you.
 
-This example uses an input file "hello.txt". It appends the text " world" and writes the result to the file "world.txt".
-
-Feel free to modify the example as much as you like and run different versions.
-
-You will be sharing the server with other users, so it is a good idea to change the "workflow_name" to something unique to you.
+This example uses an input file "hello.txt". It appends the text " world" and writes the result to the file "hello_world.txt".
 
 _hello_world.json_
 
@@ -225,12 +225,18 @@ _hello_world.yaml_
 
 ## Running the workflow
 
+Feel free to modify the example as much as you like and run different versions.
+
+You will be sharing the server with other users, so it is a good idea to change the "workflow_name" to something unique to you.
+
 Here are the basic steps (but feel free to improvise):
 
 1. Create the workflow "hello_world.yaml" or "hello_world.json".
-2. Create the input file "hello.txt".
-3. Use the loom client to run the workflow with your input file. The instructions are deliberately vague because there are a number of paths to complete this step. You can start with the help menu by typing "loom -h".
-4. Use the "loom" client to download your results file.
+2. Change the "workflow_name" to something unique to you.
+3. Create the input file "hello.txt", containing the text "hello" or something similar.
+4. Use the loom client to run the workflow with your input file. The instructions are deliberately vague because there are a number of paths to complete this step. You can start with the help menu by typing "loom -h".
+5. Follow the run progress in the browser. You can open the browser with "loom browser".
+6. Use the "loom" client or the browser to download your results file.
 
 ## Cleanup
 
