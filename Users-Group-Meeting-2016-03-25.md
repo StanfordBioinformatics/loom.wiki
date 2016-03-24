@@ -106,7 +106,9 @@ This creates the file ~/.loom/settings.json. Open and edit the file, and make th
 "PROJECT_ID": "gbsc-gcp-project-scgs-dev",
 ```
 
-## Create a workflow
+## Creating and running a Loom workflow
+
+### Create a workflow
 
 As a starting point, you can use the example workflow below. The YAML and JSON versions are the same -- use whichever format is more familiar to you.
 
@@ -223,7 +225,7 @@ _hello_world.yaml_
           to_channel: "hello_world_out"
 ```
 
-## Running the workflow
+### Running the workflow
 
 Feel free to modify the example as much as you like and run different versions.
 
