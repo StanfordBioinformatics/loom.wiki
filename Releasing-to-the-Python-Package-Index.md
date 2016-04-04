@@ -12,8 +12,8 @@ Mostly following these instructions: http://python-packaging-user-guide.readthed
 7. From the root of the Loom repo:
 
   ```
-  python setup.py sdist
-  twine upload dist/loomengine-<version>.tar.gz
+  $ python setup.py sdist
+  $ twine upload dist/loomengine-<version>.tar.gz
   ```
 8. PyPI and pip can take a while to update their package list. To verify that pip sees your uploaded version without actually installing, try to install a large version number:
 
