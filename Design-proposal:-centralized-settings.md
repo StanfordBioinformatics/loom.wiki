@@ -58,7 +58,7 @@ If ip is NOT_CREATED, use Ansible to create a new instance named 'loom-master', 
 
 If there is an IP and running Loom instance there (HTTP status request is ok), do nothing.
 
-If there is an IP but no running Loom instance, use Ansible to run `loom server start` on the instance.
+If there is an IP and matching instance, use Ansible to start the instance and run `loom server start` on the instance.
 
 Otherwise, warn the user that they need to run `loom config` first.
 
