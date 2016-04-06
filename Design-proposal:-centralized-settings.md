@@ -1,10 +1,10 @@
-This is another proposal to separate client and server settings. Specifically, server settings should be stored in the database, and all the client should know is 1) how to start the server if it doesn't exist, and 2) how to reach the server if it already exists.
+This is another proposal to separate client and server settings. Specifically, server settings should be stored by the server, and all the client should know is 1) how to start the server if it doesn't exist, and 2) how to reach the server if it already exists.
 
 Assumptions for gcloud:
 
 - The user has authenticated with `gcloud auth login`.
 - `gcloud config list` returns an account, project, and zone.
-- There is only one Loom server per Google Cloud project, and the instance is named 'loom-master'.
+- The default name of the Loom master VM in each Google Cloud project is 'loom-master'.
 
 ### Starting a local server
 
@@ -64,7 +64,7 @@ Otherwise, warn the user that they need to run `loom config` first.
 
     loom server stop
 
-This can either use Ansible to stop the Loom processes, leaving the instance running, or it can stop the instance.
+This will stop the instance, which also stops billing for the instance's compute time.
 
 ### Initializing a server
 
