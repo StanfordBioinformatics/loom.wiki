@@ -99,8 +99,8 @@ Assuming that server_creation_settings.ini contains all required settings, this 
 
 ### Deleting a server
 
-To delete the instance that a Loom server is running or stopped on:
-
     loom server delete
 
-This will delete the GCE instance using Ansible. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
+If server.ini is set to local, this will stop the server and delete the server's settings, returning it to an uninitialized state. The next time a local server is started, it will need to be initialized.
+
+If server.ini is set to gcloud, this will delete the GCE instance specified in server.ini. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
