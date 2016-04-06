@@ -89,7 +89,7 @@ This will start a server using default settings, overriding them with the ones i
 
 To summarize the settings files:
 - ~/.loom/server.ini is read every time `loom server` is called, to tell the client where to find the server
-- an .ini file can be provided the first time a server is created to provide required settings and override default settings
+- the first time a server is created, an .ini file can be provided using the --settings flag to specify required settings and override default settings
 
 ### Creating, starting, and initializing a server in one command
 
