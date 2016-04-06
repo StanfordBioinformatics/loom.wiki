@@ -8,9 +8,9 @@ Assumptions for gcloud:
 
 ### Starting a local server
 
-First, use `loom config` to specify server type:
+First, use `loom server set` to specify server type:
 
-    loom config local
+    loom server set local
 
 This writes the following to ~/.loom/server.ini:
 
@@ -25,9 +25,9 @@ Then, use `loom server start` to bring up the server. This checks ~/.loom/server
 
 ### Starting a gcloud server
 
-First, use `loom config` to specify the server type:
+First, use `loom server set` to specify the server type:
 
-    loom config gcloud
+    loom server set gcloud
 
 This checks for a loom master server in the following order of precedence:
 
@@ -47,10 +47,10 @@ More specifically:
     [server]
     type = gcloud
     ip = NOT_CREATED
-    port = NOT_CREATED
+    port = 8000
     ```
 
-Once we have a ~/.loom/server.ini, we can use the `loom server` commands to start and stop it:
+Once we have a ~/.loom/server.ini, we can use the `loom server start` and `loom server stop` commands to start and stop it:
 
     loom server start
 
@@ -60,7 +60,12 @@ If there is an IP and running Loom instance there (HTTP status request is ok), d
 
 If there is an IP and matching instance, use Ansible to start the instance and run `loom server start` on the instance.
 
-Otherwise, warn the user that they need to run `loom config` first.
+Otherwise, run `loom server set` for the user, prompting to ask whether they want a local or gcloud server, followed by `loom server start`.
+
+    loom server start --type local
+    loom server start --type gcloud
+
+These are shorthand for `loom server set local` or `loom server set gcloud`, respectively, followed by `loom server start`.
 
     loom server stop
 
@@ -68,15 +73,23 @@ This will stop the instance, which also stops billing for the instance's compute
 
 ### Initializing a server
 
-The first time the Loom server is started, it will be in an uninitialized state. It won't accept workflows or data objects yet. Initializing a Loom server can be done only once, and writes settings to its database.
+The first time a Loom server is started, all of its settings need to be defined and stored. For the most part, these depend on whether the server is local or gcloud. Settings fall into these categories:
 
-To initialize the server with default settings based on type (local or gcloud):
+1. Predefined defaults, but user customization allowed (e.g., location of webserver logfiles)
+2. Determined at runtime, but user customization allowed (e.g., project ID)
+3. Cannot be automatically set, and must be provided by user (e.g., storage bucket)
 
-    loom server init
+Initializing a Loom server can only be done once, to prevent components from getting out of sync. (For example, changing the storage location while workflows are running could lead to an invalid state.) No matter how many times a server is stopped and started, only the settings it was given on creation will apply.
 
-To initialize the server using custom settings:
+Running `loom server start` will initialize the server using default settings based on whether it's local or gcloud. It will prompt the user for settings that cannot be determined at runtime or predefined by defaults.
 
-    loom server init settings.ini
+    loom server start --settings server_creation_settings.ini
+
+This will start a server using default settings, overriding them with the ones in the provided .ini file. If all required settings are provided, no interactive prompts will occur. This is considered advanced usage. No template is provided, and no file is stored in ~/.loom. This is to prevent the misconception that the .ini file will be read and applied to the server each time it is started. If a server has already been initialized, and a user tries to use the --settings flag, they will get an error.
+
+To summarize the settings files:
+- ~/.loom/server.ini is read every time `loom server` is called, to tell the client where to find the server
+- an .ini file can be provided the first time a server is created to provide required settings and override default settings
 
 ### Deleting a server
 
