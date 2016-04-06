@@ -84,4 +84,4 @@ To delete the instance that a Loom server is running or stopped on:
 
     loom server delete
 
-This will delete the GCE instance using Ansible. Of course, this should come with lots of warnings.
+This will delete the GCE instance using Ansible. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
