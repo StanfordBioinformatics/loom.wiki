@@ -91,6 +91,10 @@ To summarize the settings files:
 - ~/.loom/server.ini is read every time `loom server` is called, to tell the client where to find the server
 - an .ini file can be provided the first time a server is created to provide required settings and override default settings
 
+### Creating, starting, and initializing a server in one command with no prompts
+
+    loom server start --type gcloud --settings server_creation_settings.ini
+
 ### Deleting a server
 
 To delete the instance that a Loom server is running or stopped on:
