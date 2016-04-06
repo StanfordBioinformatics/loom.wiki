@@ -65,7 +65,7 @@ Otherwise, run `loom server set` for the user, prompting to ask whether they wan
     loom server start --type local
     loom server start --type gcloud
 
-These are shorthand for `loom server set local` or `loom server set gcloud`, respectively, followed by `loom server start`.
+These are shorthand for `loom server set local` followed by `loom server start`, or `loom server set gcloud` followed by `loom server start` (respectively).
 
     loom server stop
 
@@ -81,7 +81,7 @@ The first time a Loom server is started, all of its settings need to be defined 
 
 Initializing a Loom server can only be done once, to prevent components from getting out of sync. (For example, changing the storage location while workflows are running could lead to an invalid state.) No matter how many times a server is stopped and started, only the settings it was given on creation will apply.
 
-Running `loom server start` will initialize the server using default settings based on whether it's local or gcloud. It will prompt the user for settings that cannot be determined at runtime or predefined by defaults.
+Running `loom server start` will initialize the server using default settings based on whether it's local or gcloud. The user will be prompted for settings that cannot be determined or predefined.
 
     loom server start --settings server_creation_settings.ini
 
