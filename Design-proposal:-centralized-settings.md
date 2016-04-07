@@ -117,3 +117,7 @@ This is considered advanced usage. No template is provided, and no file is store
 To summarize the settings files:
 - `~/.loom/server.ini` is read every time `loom server` is called, to tell the client where to find the server.
 - The first time a server is created, an .ini file can be provided using `loom create (local | gcloud) --settings` to specify required settings and override default settings.
+
+### Suggestions
+
+- Provide feedback if user tries to start a gcloud server but not logged in or project not set
