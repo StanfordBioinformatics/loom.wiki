@@ -6,9 +6,14 @@ Assumptions for gcloud:
 - `gcloud config list` returns an account, project, and zone.
 - The default name of the Loom master VM in each Google Cloud project is 'loom-master'.
 
-### Starting a local server
+### Creating and starting a server
 
-First, use `loom server set` to specify server type:
+    loom server create local
+    loom server create gcloud
+
+This is actually shorthand for `loom server set (local | gcloud)` followed by `loom server start`. The user will be prompted for any required settings.
+
+### Configuring the client to manage a local server
 
     loom server set local
 
@@ -19,11 +24,11 @@ This writes the following to ~/.loom/server.ini:
     ip = 127.0.0.1
     port = 8000
 
-Then, use `loom server start` to bring up the server. This checks ~/.loom/server.ini, sees that the type is local, and runs gunicorn and loomdaemon on the local machine.
+Subsequently, `loom server start` will check ~/.loom/server.ini, see that the type is local, and run gunicorn and loomdaemon on the local machine.
 
 `loom server stop` also checks ~/.loom/server.ini, sees that the type is local, and stops the gunicorn and loomdaemon processes.
 
-### Starting a gcloud server
+### Configuring the client to manage a gcloud server
 
 First, use `loom server set` to specify the server type:
 
@@ -47,7 +52,7 @@ More specifically:
     [server]
     type = gcloud
     ip = NOT_CREATED
-    port = 8000
+    port = 80
     ```
 
 Once we have a ~/.loom/server.ini, we can use the `loom server start` and `loom server stop` commands to start and stop it:
@@ -58,44 +63,16 @@ If ip is NOT_CREATED, use Ansible to create a new instance named 'loom-master', 
 
 If there is an IP and running Loom instance there (HTTP status request is ok), do nothing.
 
-If there is an IP and matching instance, use Ansible to start the instance and run `loom server start` on the instance.
+If there is an IP and matching instance (but either the instance is stopped or the Loom server is not running), use Ansible to start the instance and run `loom server start` on the instance.
 
-Otherwise, run `loom server set` for the user, prompting to ask whether they want a local or gcloud server, followed by `loom server start`.
+If there is an invalid IP or an IP that doesn't match any known instance, provide an error saying so.
 
-    loom server start --type local
-    loom server start --type gcloud
+### Stopping and starting a server
 
-These are shorthand for `loom server set local` followed by `loom server start`, or `loom server set gcloud` followed by `loom server start` (respectively).
-
+    loom server start 
     loom server stop
 
-This will stop the instance, which also stops billing for the instance's compute time.
-
-### Initializing a server
-
-The first time a Loom server is started, all of its settings need to be defined and stored. For the most part, these depend on whether the server is local or gcloud. Settings fall into these categories:
-
-1. Predefined defaults, but user customization allowed (e.g., location of webserver logfiles)
-2. Determined at runtime, but user customization allowed (e.g., project ID)
-3. Cannot be automatically set, and must be provided by user (e.g., storage bucket)
-
-Initializing a Loom server can only be done once, to prevent components from getting out of sync. (For example, changing the storage location while workflows are running could lead to an invalid state.) No matter how many times a server is stopped and started, only the settings it was given on creation will apply.
-
-Running `loom server start` will initialize the server using default settings based on whether it's local or gcloud. The user will be prompted for settings that cannot be determined or predefined.
-
-    loom server start --settings server_creation_settings.ini
-
-This will start a server using default settings, overriding them with the ones in the provided .ini file. If all required settings are provided, no interactive prompts will occur. This is considered advanced usage. No template is provided, and no file is stored in ~/.loom. This is to prevent the misconception that the .ini file will be read and applied to the server each time it is started. If a server has already been initialized, and a user tries to use the --settings flag, they will get an error.
-
-To summarize the settings files:
-- ~/.loom/server.ini is read every time `loom server` is called, to tell the client where to find the server
-- the first time a server is created, an .ini file can be provided using the --settings flag to specify required settings and override default settings
-
-### Creating, starting, and initializing a server in one command
-
-    loom server start --type gcloud --settings server_creation_settings.ini
-
-Assuming that server_creation_settings.ini contains all required settings, this will result in no prompts.
+Stopping a gcloud server also stops the instance, which stops billing for the instance's compute time.
 
 ### Deleting a server
 
@@ -104,3 +81,36 @@ Assuming that server_creation_settings.ini contains all required settings, this 
 If server.ini is set to local, this will stop the server and delete the server's settings, returning it to an uninitialized state. The next time a local server is started, it will need to be initialized.
 
 If server.ini is set to gcloud, this will delete the GCE instance specified in server.ini. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
+
+After the server has been successfully deleted, ~/.loom/server.ini is also deleted. This is to prevent it from containing old IP's that are no longer valid.
+
+### Advanced usage: creating a server with a settings file
+
+The above should be all an average user needs to know. This section describes how to create a server without any interactive prompts, and discusses the underlying considerations.
+
+The first time a Loom server is started, all of its settings need to be defined and stored. For the most part, these depend on whether the server is local or gcloud. Settings fall into these categories:
+
+1. Predefined defaults, but user customization allowed (e.g., location of webserver logfiles)
+2. Determined at runtime, but user customization allowed (e.g., project ID)
+3. Cannot be automatically set, and must be provided by user (e.g., storage bucket)
+
+Creating a Loom server can only be done once, to prevent components from getting out of sync. (For example, changing the storage location while workflows are running could lead to an invalid state.) No matter how many times a server is stopped and started, only the settings it was given on creation will apply.
+
+    loom server create (local | gcloud)
+
+This will create the server using default settings based on whether it's local or gcloud. The user will be prompted for settings that cannot be determined or predefined.
+
+    loom server create (local | gcloud) --settings server_creation_settings.ini
+
+This will create and start a server using default settings, overriding them with the ones in the provided .ini file. If all required settings are provided, no interactive prompts will occur. This is considered advanced usage. No template is provided, and no file is stored in ~/.loom. This is to prevent the misconception that the .ini file will be read and applied to the server each time it is started. If ~/.loom/server.ini points to a server that has already been created, and a user tries to use `loom server create` on it, they will get an error.
+
+To summarize the settings files:
+- ~/.loom/server.ini is read every time `loom server` is called, to tell the client where to find the server
+- the first time a server is created, an .ini file can be provided using `loom create (local | gcloud) --settings` to specify required settings and override default settings
+
+### Creating and starting a server in one command
+
+    loom server create gcloud --settings server_creation_settings.ini
+
+Assuming that server_creation_settings.ini contains all required settings, this will result in no prompts.
+
