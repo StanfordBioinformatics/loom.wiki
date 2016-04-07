@@ -11,7 +11,28 @@ Assumptions for gcloud:
     loom server create local
     loom server create gcloud
 
-This is actually shorthand for `loom server set (local | gcloud)` followed by `loom server start`. The user will be prompted for any required settings.
+This is actually shorthand for `loom server set (local | gcloud)`, followed by `loom server create`, which starts a server for the first time. The user will be prompted for any required settings.
+
+### Stopping and starting a server
+
+    loom server start 
+    loom server stop
+
+Stopping a gcloud server also stops the instance, which stops billing for the instance's compute time.
+
+### Deleting a server
+
+    loom server delete
+
+If server.ini is set to local, this will stop the server and delete the server's settings, returning it to an uninitialized state. The next time a local server is started, it will need to be initialized.
+
+If server.ini is set to gcloud, this will delete the GCE instance specified in server.ini. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
+
+After the server has been successfully deleted, ~/.loom/server.ini is also deleted. This is to prevent it from containing old IP's that are no longer valid.
+
+## Advanced usage
+
+The above commands should be all an average user needs to know. The sections below describe additional commands and underlying design considerations.
 
 ### Configuring the client to manage a local server
 
@@ -67,26 +88,7 @@ If there is an IP and matching instance (but either the instance is stopped or t
 
 If there is an invalid IP or an IP that doesn't match any known instance, provide an error saying so.
 
-### Stopping and starting a server
-
-    loom server start 
-    loom server stop
-
-Stopping a gcloud server also stops the instance, which stops billing for the instance's compute time.
-
-### Deleting a server
-
-    loom server delete
-
-If server.ini is set to local, this will stop the server and delete the server's settings, returning it to an uninitialized state. The next time a local server is started, it will need to be initialized.
-
-If server.ini is set to gcloud, this will delete the GCE instance specified in server.ini. Of course, this should come with lots of warnings. In particular, any log files and databases stored on the instance should be backed up to cloud storage beforehand.
-
-After the server has been successfully deleted, ~/.loom/server.ini is also deleted. This is to prevent it from containing old IP's that are no longer valid.
-
-### Advanced usage: creating a server with a settings file
-
-The above should be all an average user needs to know. This section describes how to create a server without any interactive prompts, and discusses the underlying considerations.
+### Creating a server with a settings file
 
 The first time a Loom server is started, all of its settings need to be defined and stored. For the most part, these depend on whether the server is local or gcloud. Settings fall into these categories:
 
@@ -113,4 +115,3 @@ To summarize the settings files:
     loom server create gcloud --settings server_creation_settings.ini
 
 Assuming that server_creation_settings.ini contains all required settings, this will result in no prompts.
-
