@@ -113,8 +113,8 @@ This will run `loom server set (local | gcloud)`, then `loom server create`, whi
 This will run `loom server set (local | gcloud)`, then `loom server create --settings server_creation_settings.ini`, which will create and start a server using default local or gcloud settings, overriding them with the ones in the provided .ini file. If all required settings are provided, no interactive prompts will occur. This is considered advanced usage. No template is provided, and no file is stored in `~/.loom`. This is to prevent the misconception that the .ini file will be read and applied to the server each time it is started. If `~/.loom/server.ini` points to a server that has already been created, and a user tries to use `loom server create` on it, they will get an error.
 
 To summarize the settings files:
-- `~/.loom/server.ini` is read every time `loom server` is called, to tell the client where to find the server
-- the first time a server is created, an .ini file can be provided using `loom create (local | gcloud) --settings` to specify required settings and override default settings
+- `~/.loom/server.ini` is read every time `loom server` is called, to tell the client where to find the server.
+- The first time a server is created, an .ini file can be provided using `loom create (local | gcloud) --settings` to specify required settings and override default settings.
 
 ### Creating and starting a server noninteractively
 
