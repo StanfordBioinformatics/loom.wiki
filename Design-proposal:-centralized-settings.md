@@ -66,7 +66,7 @@ More specifically:
     - If there is a match, do nothing.
     - If there is no matching instance, warn the user. They can either edit the server.ini to point to an instance, or delete it.
 - If server.ini doesn't exist, or the type is not gcloud, the loom client looks for an instance named 'loom-master' in the current project:
-  - If there is a match, its external IP and "type = gcloud" are written to `~/.loom/server.ini`.
+  - If there is a match, its external IP and `type = gcloud` are written to `~/.loom/server.ini`.
   - If not, the following is written to `~/.loom/server.ini`:
 
     ```
