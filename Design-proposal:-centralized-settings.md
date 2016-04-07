@@ -15,8 +15,8 @@ This is actually shorthand for `loom server set (local | gcloud)`, followed by `
 
 ### Stopping and starting a server
 
-    loom server start 
     loom server stop
+    loom server start 
 
 Stopping a gcloud server also stops the instance, which stops billing for the instance's compute time.
 
@@ -45,7 +45,7 @@ This writes the following to ~/.loom/server.ini:
     ip = 127.0.0.1
     port = 8000
 
-Subsequently, `loom server start` will check ~/.loom/server.ini, see that the type is local, and run gunicorn and loomdaemon on the local machine.
+Subsequently, `loom server create` and `loom server start` will check ~/.loom/server.ini, see that the type is local, and run gunicorn and loomdaemon on the local machine.
 
 `loom server stop` also checks ~/.loom/server.ini, sees that the type is local, and stops the gunicorn and loomdaemon processes.
 
@@ -76,11 +76,17 @@ More specifically:
     port = 80
     ```
 
-Once we have a ~/.loom/server.ini, we can use the `loom server start` and `loom server stop` commands to start and stop it:
+Once we have a ~/.loom/server.ini, we can use the `loom server create`, `loom server start`, and `loom server stop` commands to manage it:
+
+    loom server create
+
+If ip is NOT_CREATED, use Ansible to create a new instance named 'loom-master', install Loom, configure it as a gcloud master, start it, and write the external IP to ~/.loom/server.ini.
+
+If ip is something other than NOT_CREATED, this is an error. The server has already been created, and the user should run `loom server start` instead.
 
     loom server start
 
-If ip is NOT_CREATED, use Ansible to create a new instance named 'loom-master', install Loom, configure it as a gcloud master, start it, and write the external IP to ~/.loom/server.ini.
+If ip is NOT_CREATED, this is an error. The user should run `loom server create` first.
 
 If there is an IP and running Loom instance there (HTTP status request is ok), do nothing.
 
