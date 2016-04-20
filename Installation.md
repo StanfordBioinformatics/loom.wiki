@@ -107,3 +107,15 @@ Enable the site:
 ## Production installation
 
 Review the [Django deployment checklist](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/).
+
+## High-memory docker machine on mac
+
+When running on a mac, the the docker machine uses a default memory size of 2024 MB for the VirtualBox. When you run out of memory, you will see "Killed" in the program output. If you need docker containers with higher memory, create it like this:
+
+    docker-machine create -d virtualbox --virtualbox-memory 8192 highmem
+
+Then you can load the necessary environment variables like this:
+
+    eval "$(docker-machine env highmem)"
+
+After this the docker client should be able to connect to the high memory machine. Launch the Loom server from a terminal where the highmem env settings are set.
