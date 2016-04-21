@@ -7,7 +7,7 @@ Mostly following these instructions: http://python-packaging-user-guide.readthed
   - This will install twine and setuptools-git, which are used for packaging
   - This will also clone Loom as a Git checkout, which is used to detect which files to include in the package
 5. Make your changes
-6. Increment VERSION according to PEP 0440: https://www.python.org/dev/peps/pep-0440/
+6. Increment loom/VERSION according to PEP 0440: https://www.python.org/dev/peps/pep-0440/
   - Note that PyPI will only let you upload a given version number once, so use post-release version numbers to reupload packaging/metadata changes with no code changes
 7. From the root of the Loom repo:
 
