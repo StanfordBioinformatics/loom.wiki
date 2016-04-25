@@ -77,7 +77,7 @@ Then set up nginx:
 
     sudo aptitude install nginx
 
-Create the following content in your nginx conf file. (This will probably be ~/default.conf /etc/nginx/sites-available/loom.conf).
+Create the following content in your nginx conf file. (This will probably be ~/default.conf or /etc/nginx/sites-available/loom.conf).
 
     server {
         listen       80;
