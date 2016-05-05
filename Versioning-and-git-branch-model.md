@@ -20,7 +20,7 @@ Open questions:
 
 # Versioning
 
-Follow the (semantic versioning)[http://semver.org/] convention: major.minor.patch
+Follow the (http://semver.org/)[semantic versioning] convention: major.minor.patch
 
 Open questions:
 
