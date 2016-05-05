@@ -121,3 +121,4 @@ To summarize the settings files:
 ### Suggestions
 
 - Provide feedback if user tries to start a gcloud server but not logged in or project not set
+- Allow naming master instance in server.ini
