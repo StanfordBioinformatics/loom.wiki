@@ -11,7 +11,7 @@ In particular, this means that:
 * The major/minor versions are incremented upon creation of a new release branch. The patch version is incremented after a hotfix. (major.minor.patch)
 * In development and feature branches, the version file has little meaning. Depend on git commit id instead.
 * In release and hotfix branches, the version file represents the planned version number, but many commits may share a single version. A commit is the official release of a particular version number only if it is assigned that tag.
-* Branches should follow this naming convention: master, development, release-*, hotfix-*, or * (feature branches can have any descriptive name)
+* Branches should follow this naming convention: master, development, release-\*, hotfix-\*, or \* (feature branches can have any descriptive name)
 * Always use annotated tags, e.g. "git tag -a 1.2". This adds tagger and tag date information.
 
 Open questions:
