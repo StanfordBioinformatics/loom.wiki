@@ -25,6 +25,7 @@ Follow the (http://semver.org/)[semantic versioning] convention: major.minor.pat
 Open questions:
 
 * Is semver compatible with pypi?
+  * Yes: http://python-packaging-user-guide.readthedocs.io/en/latest/distributing/#choosing-a-versioning-scheme
 
 # Releases
 
