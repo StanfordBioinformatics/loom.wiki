@@ -133,9 +133,10 @@ So the flow of settings from the client to the server would look like this:
 3. Local or gcloud defaults are overridden with settings found in `server_creation_settings.ini`
 4. If required settings (with no defaults) are not provided, provide an error message and stop
 5. Environment variables are set on localhost or gcloud server instance, and written to `/etc/environment` for persistence
-6. `loom server start` is called on localhost or gcloud server instance
-7. Both Django and the Loom settings manager get their settings from the environment
-8. Downstream Loom components get their settings from the settings manager
+6. Secrets are written to an encrypted vault, and the vault key is also set as an environment variable and written to `etc/environment`
+7. `loom server start` is called on localhost or gcloud server instance
+8. Django and the Loom settings manager both get their settings from the environment and from the encrypted vault
+9. All other Loom components get their settings from the settings manager
 
 ### Suggestions
 
