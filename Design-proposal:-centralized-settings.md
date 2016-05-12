@@ -131,7 +131,7 @@ So the flow of settings from the client to the server would look like this:
 1. User writes desired config settings to `server_creation_settings.ini`
 2. User runs `loom server create (local | gcloud) --settings server_creation_settings.ini`
 3. Local or gcloud defaults are overridden with settings found in `server_creation_settings.ini`
-4. If required settings (with no defaults) are not provided, user is prompted
+4. If required settings (with no defaults) are not provided, provide an error message and stop
 5. Environment variables are set on localhost or gcloud server instance, and written to `/etc/environment` for persistence
 6. `loom server start` is called on localhost or gcloud server instance
 7. Both Django and the Loom settings manager get their settings from the environment
