@@ -142,3 +142,4 @@ So the flow of settings from the client to the server would look like this:
 
 - Provide feedback if user tries to start a gcloud server but not logged in or project not set
 - Allow naming master instance in server.ini
+- IP's of gcloud instances can change. Perhaps better to use instance name instead.
