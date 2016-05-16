@@ -124,7 +124,7 @@ As suggested in the 12-factor app guidelines, we will use environment variables 
 
 However, secrets such as API keys and database passwords should be stored more securely. This is because it is easy to accidentally leak environment variables, such as in log files or debug output. GCP does not have a key management solution yet, so we will use a third-party solution such as Hashicorp Vault or Keywhiz. 
 
-Additionally, environment variables do not persist between reboots. If the server instance is restarted, it will lose all of the config that was stored in environment variables. A possible workaround is to add config settings to `/etc/environment` on the server instance.
+Additionally, environment variables do not persist between reboots. If the server instance is restarted, it will lose all of the config that was stored in environment variables. A possible workaround is to add config settings to `/etc/environment` for system-wide variables or `~/.profile` for user-specific variables.
 
 So the flow of settings from the client to the server would look like this:
 
@@ -132,8 +132,8 @@ So the flow of settings from the client to the server would look like this:
 2. User runs `loom server create (local | gcloud) --settings server_creation_settings.ini`
 3. Local or gcloud defaults are overridden with settings found in `server_creation_settings.ini`
 4. If required settings (with no defaults) are not provided, provide an error message and stop
-5. Environment variables are set on localhost or gcloud server instance, and written to `/etc/environment` for persistence
-6. Secrets are written to an encrypted vault, and the vault key is also set as an environment variable and written to `etc/environment`
+5. Environment variables are set on localhost or gcloud server instance, and written to `/etc/environment` or `~/.profile` for persistence
+6. Secrets are written to an encrypted vault, and the vault key is also set as an environment variable and written to `etc/environment` or `~/.profile`
 7. `loom server start` is called on localhost or gcloud server instance
 8. Django and the Loom settings manager both get their settings from the environment and from the encrypted vault
 9. All other Loom components get their settings from the settings manager
