@@ -121,18 +121,16 @@ Additionally, environment variables do not persist between reboots. If the serve
 
 So the flow of settings from the client to the server would look like this:
 
-1. User writes desired config settings to `server_creation_settings.ini`
-2. User runs `loom server create (local | gcloud) --settings server_creation_settings.ini`
-3. Local or gcloud defaults are overridden with settings found in `server_creation_settings.ini`
-4. If required settings (with no defaults) are not provided, provide an error message and stop
-5. Environment variables are set on localhost or gcloud server instance, and written to `/etc/environment` or `~/.profile` for persistence
-6. Secrets are written to an encrypted vault, and the vault key is also set as an environment variable and written to `etc/environment` or `~/.profile`
+1. User writes desired config settings to `settings.ini`
+2. User runs `loom server create (local | gcloud) --settings settings.ini`
+3. Local or gcloud defaults are read from `local_server_default_settings.ini` or `gcloud_server_default_settings.ini`, but overridden with settings found in `settings.ini`, then overridden with environment variables
+4. If required settings are still undefined, provide an error message and stop
+5. On the server (created with Ansible if gcloud), environment variables are set, and also written to `/etc/environment` or a startup script for persistence
+6. Secrets are written to an encrypted vault, and the vault key is stored as a current and persistent environment variable
 7. `loom server start` is called on localhost or gcloud server instance
-8. Django and the Loom settings manager both get their settings from the environment and from the encrypted vault
-9. All other Loom components get their settings from the settings manager
+8. Django and the Loom server get their settings from the environment and from the encrypted vault
+9. All other Loom components query the server for settings
 
 ### Suggestions
 
 - Provide feedback if user tries to start a gcloud server but not logged in or project not set
-- Allow naming master instance in server.ini
-- IP's of gcloud instances can change. Perhaps better to use instance name instead.
