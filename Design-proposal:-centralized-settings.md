@@ -2,8 +2,7 @@ This is another proposal to separate client and server settings. Specifically, s
 
 Assumptions for gcloud:
 
-- The user has authenticated with `gcloud auth login`.
-- `gcloud config list` returns an account, project, and zone.
+- The user has set up Ansible credentials and dynamic inventory, with a `gce.ini` and `pkey.pem`, following these instructions: http://docs.ansible.com/ansible/guide_gce.html
 - The default name of the Loom master VM in each Google Cloud project is 'loom-master'.
 
 ### Creating and starting a server
@@ -96,40 +95,42 @@ This uses Ansible to delete the instance. There should be plenty of warnings and
 When a Loom server is created, all of its settings need to be defined and stored. For the most part, these depend on whether the server is local or gcloud. Settings fall into these categories:
 
 1. Predefined defaults, but user customization allowed (e.g., location of webserver logfiles)
-2. Determined at runtime, but user customization allowed (e.g., project ID)
-3. Cannot be automatically set, and must be provided by user (e.g., storage bucket)
+2. No reasonable default value exists, and must be provided by user (e.g., storage bucket)
 
-Creating a Loom server can only be done once, to prevent components from getting out of sync. (For example, changing the storage location while workflows are running could lead to an invalid state.) No matter how many times a server is stopped and started, only the settings it was given on creation will apply.
+To override default settings when creating a server:
 
     loom server create (local | gcloud) --settings settings.ini
 
 This will run `loom server set (local | gcloud)`, then `loom server create --settings settings.ini`, which will create and start a server using default local or gcloud settings, overriding them with the ones in the provided .ini file.
 
-This is considered advanced usage. No template is provided, and no file is stored in `~/.loom`. This is to prevent the misconception that the .ini file will be read and applied to the server each time it is started. 
+### Implementation
 
 To summarize the settings files:
-- `~/.loom/server.ini` is read every time `loom server` is called, to tell the client where to find the server.
+- `~/.loom/server.ini` is written and read by `loom server`, to tell the client where to find the server.
+- `loom/client/default_settings.ini` contains default settings for the different server types, and is not intended to be edited by users.
 - The first time a server is created, an .ini file can be provided using `loom create (local | gcloud) --settings` to override default settings.
+- Once defaults are read and overridden with user-provided settings, `~/.loom/deploy_settings.ini` is created. This file is passed to the server (whether gcloud or local), and contained settings are set as environment variables every time the server starts.
 
-### Implementation
+### Settings workflow
+
+1. User writes desired config settings to `settings.ini`
+2. User runs `loom server create (local | gcloud) --settings settings.ini`
+3. Local or gcloud defaults are read from the appropriate section in `default_settings.ini`, but overridden with settings found in user-provided `settings.ini`
+4. If required settings are still undefined, provide an error message and stop
+5. Settings that will be used for deploying the server are saved as `~/.loom/deploy_settings.ini`
+6. If server is gcloud, upload `deploy_settings.ini` to the server
+7. `loom server start` is called on localhost or gcloud server instance
+8. Settings are read from `deploy_settings.ini` and set as environment variables
+9. Django and the Loom server get their settings from the environment
+10. All other Loom components query the server for settings
+
+### Settings and security
 
 As suggested in the 12-factor app guidelines, we will use environment variables to store config settings whenever possible: http://12factor.net/config
 
 However, secrets such as API keys and database passwords should be stored more securely. This is because it is easy to accidentally leak environment variables, such as in log files or debug output. GCP does not have a key management solution yet, so we will use a third-party solution such as Hashicorp Vault or Keywhiz. 
 
-Additionally, environment variables do not persist between reboots. If the server instance is restarted, it will lose all of the config that was stored in environment variables. A possible workaround is to add config settings to `/etc/environment` for system-wide variables or `~/.profile` for user-specific variables.
-
-So the flow of settings from the client to the server would look like this:
-
-1. User writes desired config settings to `settings.ini`
-2. User runs `loom server create (local | gcloud) --settings settings.ini`
-3. Local or gcloud defaults are read from `local_server_default_settings.ini` or `gcloud_server_default_settings.ini`, but overridden with settings found in `settings.ini`, then overridden with environment variables
-4. If required settings are still undefined, provide an error message and stop
-5. On the server (created with Ansible if gcloud), environment variables are set, and also written to `/etc/environment` or a startup script for persistence
-6. Secrets are written to an encrypted vault, and the vault key is stored as a current and persistent environment variable
-7. `loom server start` is called on localhost or gcloud server instance
-8. Django and the Loom server get their settings from the environment and from the encrypted vault
-9. All other Loom components query the server for settings
+Additionally, environment variables do not persist between reboots. If the server instance is restarted, it will lose all of the config that was stored in environment variables. Thus, we should store settings in a file on disk, and load them prior to starting the server.
 
 ### Suggestions
 
