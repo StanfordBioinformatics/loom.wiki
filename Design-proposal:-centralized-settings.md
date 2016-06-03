@@ -27,7 +27,7 @@ If server.ini is set to local, this will stop the server and delete the server's
 
 If server.ini is set to gcloud, this will delete the GCE instance specified in server.ini. Of course, this should come with lots of warnings. In particular, any settings, log files, and databases stored on the instance should be backed up to cloud storage beforehand.
 
-After the server has been successfully deleted, `~/.loom/server.ini` is also deleted. This is to prevent it from containing old instance names that are no longer valid.
+After the server has been successfully deleted, `~/.loom/server.ini` is also deleted. This is to prevent it from containing old instance names or IP's that are no longer valid.
 
 ## Advanced usage
 
@@ -54,11 +54,10 @@ First, use `loom server set` to specify the server type:
 
 This overwrites `~/.loom/server.ini` with the following:
 
-    ```
     [server]
     type = gcloud
     name = loom-master
-    ```
+    ip = xxx.xxx.xxx.xxx
 
 Users can also specify an instance name to manage:
 
@@ -66,11 +65,10 @@ Users can also specify an instance name to manage:
 
 This overwrites `~/.loom/server.ini` with the following:
 
-    ```
     [server]
     type = gcloud
     name = bob-loom-master
-    ```
+    ip = xxx.xxx.xxx.xxx
 
 Once we have a `~/.loom/server.ini`, we can use the `loom server create`, `start`, `stop`, and `delete` commands to manage it:
 
@@ -134,4 +132,4 @@ Additionally, environment variables do not persist between reboots. If the serve
 
 ### Suggestions
 
-- Provide feedback if user tries to start a gcloud server but not logged in or project not set
+- Cache IP in `server.ini` when setting, creating, or starting. Users can also write an IP to that file. All other components get server IP and URL from the cached value. This way, credentials only needed to create/start/stop/delete a server. If IP becomes invalid, try using project ID / instance name / Ansible dynamic inventory to update it. If that also doesn't work, server is unreachable.
