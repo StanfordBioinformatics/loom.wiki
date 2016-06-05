@@ -133,4 +133,4 @@ Additionally, environment variables do not persist between reboots. If the serve
 ### Suggestions
 
 - Cache IP in `server.ini` when setting, creating, or starting. Users can also write an IP to that file. All other components get server IP and URL from the cached value. This way, credentials only needed to create/start/stop/delete a server. If IP becomes invalid, try using project ID / instance name / Ansible dynamic inventory to update it. If that also doesn't work, server is unreachable.
-- Standardize bucket naming so that users don't have to provide it. For example, <project-id>-loom. Could even create bucket in project if it doesn't already exist.
+- Standardize bucket naming so that users don't have to provide it. For example, `<project-id>-loom`. Could even create bucket in project if it doesn't already exist.
