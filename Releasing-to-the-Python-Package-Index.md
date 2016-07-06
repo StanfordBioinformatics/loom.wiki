@@ -8,7 +8,9 @@ Mostly following these instructions: http://python-packaging-user-guide.readthed
   - This will also clone Loom as a Git checkout, which is used to detect which files to include in the package
 5. Make your changes
 6. Increment loom/VERSION according to PEP 0440: https://www.python.org/dev/peps/pep-0440/
-  - Note that PyPI will only let you upload a given version number once, so use post-release version numbers to reupload packaging/metadata changes with no code changes
+  - Note that PyPI will only let you upload a given version number once.
+  - Use post-release version numbers (for example, 0.1.2.post1) to reupload packaging/metadata changes with no code changes.
+  - Use pre-release version numbers (for example, 0.1.3rc1) for development builds. These will not be installed by users running `pip install loomengine` unless they specify the `--pre` option.
 7. From the root of the Loom repo:
 
   ```
