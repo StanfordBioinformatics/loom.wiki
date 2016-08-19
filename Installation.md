@@ -14,7 +14,9 @@
     virtualenv loom-env
     source loom-env/bin/activate
     pip install loomengine
-    loom config local
+    loom server set local
+    loom server create
+    loom server start
 
 ## Installation with editable git repository
 ### Requirements
@@ -30,6 +32,9 @@ git clone -b development https://github.com/StanfordBioinformatics/loom.git
 virtualenv loom-env
 source loom-env/bin/activate
 pip install -e loom/
+loom server set local
+loom server create
+loom server start
 ```
 
 ## System-wide installation (not recommended)
@@ -40,9 +45,10 @@ pip install -e loom/
 * Docker
 
 ### Installation instructions
-    sudo pip install loomengine
-    sudo loom config local
-    sudo loom start
+    pip install loomengine
+    loom server set local
+    loom server create
+    loom server start
 
 ## Tests
 
