@@ -2,12 +2,13 @@
 
 ## Installing from pip using virtualenv (recommended)
 
-### Requirements
+### Dependencies
 
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
 * virtualenv # use 'pip install virtualenv' to install
 * Docker
+* gcc (Comes with XCode on Mac)
 
 ### Installation steps
 
@@ -19,12 +20,13 @@
     loom server start
 
 ## Installation with editable git repository
-### Requirements
+### Dependencies
 
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
 * virtualenv # use 'pip install virtualenv' to install
 * Docker
+* gcc (Comes with XCode on Mac)
 * git
 
 ```
@@ -39,10 +41,11 @@ loom server start
 
 ## System-wide installation (not recommended)
 
-### Requirements
+### Dependencies
 * python >= 2.7 < 3.x
 * pip
 * Docker
+* gcc (Comes with XCode on Mac)
 
 ### Installation instructions
     pip install loomengine
