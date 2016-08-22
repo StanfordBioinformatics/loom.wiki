@@ -9,6 +9,7 @@
 * virtualenv # use 'pip install virtualenv' to install
 * Docker
 * gcc (Comes with XCode on Mac)
+* MySQL
 
 ### Installation steps
 
@@ -27,6 +28,7 @@
 * virtualenv # use 'pip install virtualenv' to install
 * Docker
 * gcc (Comes with XCode on Mac)
+* MySQL
 * git
 
 ```
