@@ -14,10 +14,10 @@ Implementation details:
 - When the server creates a worker instance, it copies the worker service account API key to the worker instance. This allows the worker to run as the worker service account.
 - To ensure uniqueness, service accounts are named after the server. For instance, if the server is called "loom", the server service account is called "loom", and the worker service account is called "loom-worker".
 - The user running the client needs to have permissions to create service accounts and grant roles.
-
-Users can specify scopes and roles using the following settings (shown with their defaults):
-
+- Users can specify scopes and roles using the following settings (shown with their defaults):
+```
     SERVER_SCOPES: ["cloud-platform"]
     SERVER_ROLES: ["roles/editor"]
     WORKER_SCOPES: ["cloud-platform"]
     WORKER_ROLES: ["roles/editor"]
+```
