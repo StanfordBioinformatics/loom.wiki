@@ -4,8 +4,10 @@ To solve these issues, I propose the following design:
 - Creating a Loom server using the Loom client also creates two service accounts: one for the server, and one for its workers.
 - The server instance runs as the server service account, and worker instances run as the worker service account.
 - These service accounts should not be used by any other servers.
+
     - This means that only one API key per service account is needed.
     - In addition, when the server instance is deleted, we know that it is safe to delete these service accounts.
+
 - Deleting a Loom server also deletes the two service accounts that were created for it.
 - Users can specify roles and scopes using settings.
 
