@@ -26,7 +26,7 @@ Loom needs a way for users to specify roles and scopes for instances and service
 
 ### Custom service accounts
 
-The above is default behavior. Users can also specify a custom service account using the following settings:
+The above is default behavior. Users can also specify a custom service account using the following settings ("None" is the default value):
 ```
     CUSTOM_SERVICEACCOUNT_EMAIL: None  # service account email address
     CUSTOM_SERVICEACCOUNT_KEY: None    # path to JSON key
