@@ -32,5 +32,4 @@ The above is default behavior. Users can also specify a custom service account u
     CUSTOM_SERVICEACCOUNT_KEY: None    # path to JSON key
 ```
 - In this mode, Loom does not create or delete service accounts or keys.
-- It is the user's responsibility to ensure that the specified service account exists and has the appropriate scopes and roles.
-- To prevent errors resulting from too many API keys being created, the user must provide a service account credential.
+- It is the user's responsibility to ensure that the specified service account exists, has the appropriate scopes and roles, and to provide a valid JSON credential.
