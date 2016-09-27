@@ -14,13 +14,15 @@ To solve these issues, I propose the following design:
 Implementation details:
 - After creating the service account, the Loom client creates and saves an API key, creates the server instance, and copies the API key to the server. This allows the server to run as the service account.
 - When the server creates a worker instance, it copies the API key to the worker instance. This allows the worker to run as the service account.
-- To ensure uniqueness, service accounts are named after the server. For instance, if the server is called "loom", the server service account is called "loom".
-- The user running the client needs to have permissions to create service accounts and grant roles.
+- To ensure uniqueness, service accounts are named after the server. For instance, if the server is called "loom", the service account unique ID is also "loom".
+- The user creating or deleting a Loom server needs to have permissions to create service accounts and grant roles. Other users can upload and run files and workflows without these permissions.
 - Users can specify scopes and roles using the following settings (shown with their defaults):
 ```
     SERVICEACCOUNT_SCOPES: ["cloud-platform"]
     SERVICEACCOUNT_ROLES: ["roles/editor"]
 ```
+
+## Custom service accounts
 
 The above is default behavior. Users can also specify a custom service account using the following settings:
 ```
