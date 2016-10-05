@@ -15,6 +15,7 @@
 
     virtualenv loom-env
     source loom-env/bin/activate
+    pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
     pip install loomengine
     loom server set local
     loom server create
@@ -35,6 +36,7 @@
 git clone -b development https://github.com/StanfordBioinformatics/loom.git
 virtualenv loom-env
 source loom-env/bin/activate
+pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
 pip install -e loom/
 loom server set local
 loom server create
