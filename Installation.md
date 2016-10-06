@@ -76,6 +76,32 @@ Run tests to verify installation:
 
     # Then follow setup instructions above    
 
+## CentOS installation of Loom client
+```
+# Add EPEL repo and update yum
+sudo yum install -y epel-release
+sudo yum update -y
+
+# Install OS-level dependencies
+sudo yum install -y gcc python-devel openssl-devel libffi-devel mysql-devel python-pip git
+
+# Install and activate virtualenv
+sudo pip install virtualenv
+virtualenv loom-env
+source loom-env/bin/activate
+
+# Install google_compute_engine for gsutil
+pip install google_compute_engine
+
+# Install Ansible 2.2
+pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
+
+# Pull development branch of Loom (replace with other branch name as needed)
+git clone -b development https://github.com/StanfordBioinformatics/loom.git
+
+# Install Loom dependencies
+pip install -e loom
+```
 ## nginx web server
 
 Loosely following this guide:
