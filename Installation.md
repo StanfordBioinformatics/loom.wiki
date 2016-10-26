@@ -13,6 +13,7 @@
 
 ### Installation steps
 
+    unset PYTHONPATH
     virtualenv loom-env
     source loom-env/bin/activate
     pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
@@ -33,6 +34,7 @@
 * git
 
 ```
+unset PYTHONPATH
 git clone -b development https://github.com/StanfordBioinformatics/loom.git
 virtualenv loom-env
 source loom-env/bin/activate
