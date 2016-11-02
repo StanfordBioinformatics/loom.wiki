@@ -1,29 +1,14 @@
-# Installation instructions   
+# Installation instructions
 
-## Installing from pip using virtualenv (recommended)
+This is for installing loom onto the client machine from github into a virtualenv Python environment, for either local use or Google Cloud. Once you have the client set up, you can use Loom to create the Loom server.
 
-### Dependencies
+## Available branches
 
-* python >= 2.7 < 3.x
-* pip # http://pip.readthedocs.org/en/stable/installing/
-* virtualenv # use 'pip install virtualenv' to install
-* Docker
-* gcc (Comes with XCode on Mac)
-* MySQL
+The github branch or tag you choose should have a corresponding build in Dockerhub, listed here: https://hub.docker.com/r/loomengine/loom/tags/
 
-### Installation steps
+For now, we recommend the "development" branch for most users.
 
-    unset PYTHONPATH
-    virtualenv loom-env
-    source loom-env/bin/activate
-    pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
-    pip install loomengine
-    loom server set local
-    loom server create
-    loom server start
-
-## Installation with editable git repository
-### Dependencies
+## Dependencies
 
 * python >= 2.7 < 3.x
 * pip # http://pip.readthedocs.org/en/stable/installing/
@@ -32,38 +17,58 @@
 * gcc (Comes with XCode on Mac)
 * MySQL
 * git
+* gcloud (for Google Cloud deployment only)
+
+## Installing Loom
 
 ```
-unset PYTHONPATH
+unset PYTHONPATH # because PYTHONPATH takes precedence over virtualenv
 git clone -b development https://github.com/StanfordBioinformatics/loom.git
 virtualenv loom-env
 source loom-env/bin/activate
-pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
-pip install -e loom/
-loom server set local
-loom server create
-loom server start
+cd loom/
+pip install -r requirements.txt
 ```
-
-## System-wide installation (not recommended)
-
-### Dependencies
-* python >= 2.7 < 3.x
-* pip
-* Docker
-* gcc (Comes with XCode on Mac)
-
-### Installation instructions
-    pip install loomengine
-    loom server set local
-    loom server create
-    loom server start
 
 ## Tests
 
 Run tests to verify installation:
 
     loom test
+
+## Starting a server
+
+### Local
+
+Create a settings file that contains, minimally, the docker tag corresponding to branch that you are running.
+
+_mysettings.ini:_
+```
+[local]
+DOCKER_TAG = development
+```
+
+Then run these commands in the shell:
+
+    loom server set local
+    loom server create --settings mysettings.ini
+    loom server start
+
+### Google Cloud
+
+Create a settings file that contains, minimally, the docker tag corresponding to branch that you are running.
+
+_mysettings.ini:_
+```
+[gcloud]
+DOCKER_TAG = development
+```
+
+Then run these commands in the shell:
+
+    loom server set gcloud --name my-loom-server # name is optional
+    loom server create --settings mysettings.ini
+    loom server start
 
 ## Ubuntu setup of loom
 
@@ -95,53 +100,8 @@ source loom-env/bin/activate
 # Install google_compute_engine for gsutil
 pip install google_compute_engine
 
-# Install Ansible 2.2
-pip install git+git://github.com/ansible/ansible.git@v2.2.0.0-0.1.rc1
-
-# Pull development branch of Loom (replace with other branch name as needed)
-git clone -b development https://github.com/StanfordBioinformatics/loom.git
-
-# Install Loom dependencies
-pip install -e loom
+# Then follow setup instructions above
 ```
-## nginx web server
-
-Loosely following this guide:
-
-http://epicserve-docs.readthedocs.org/en/latest/django/ubuntu-server-django-guide.html
-
-After installing loom, start it (on gunicorn) like this:
-
-    loomserver start
-
-Then set up nginx:
-
-    sudo aptitude install nginx
-
-Create the following content in your nginx conf file. (This will probably be ~/default.conf or /etc/nginx/sites-available/loom.conf).
-
-    server {
-        listen       80;
-        server_name  localhost;
-        access_log   /var/log/nginx/loom.access.log;
-        error_log    /var/log/nginx/loom.error.log;
-    
-        location  / {
-            proxy_pass            http://127.0.0.1:8000/;
-            proxy_redirect        off;
-            proxy_set_header      Host             $host;
-            proxy_set_header      X-Real-IP        $remote_addr;
-            proxy_set_header      X-Forwarded-For  $proxy_add_x_forwarded_for;
-            client_max_body_size  10m;
-        }
-    }    
-
-Enable the site:
-
-    cd /etc/nginx/sites-enabled/
-    sudo unlink default
-    sudo ln -s ../sites-available/loom.conf
-    sudo /etc/init.d/nginx restart
 
 ## Production installation
 
