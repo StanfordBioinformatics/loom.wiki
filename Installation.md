@@ -71,15 +71,18 @@ Then run these commands in the shell:
     loom server start
 
 ## Ubuntu setup of loom
-
+<!--
     bash
-    sudo apt-get install -y build-essential libssl-dev libffi-dev python-dev git
+    sudo apt-get install build-essential libssl-dev libffi-dev python-dev
     wget --no-check-certificate https://pypi.python.org/packages/source/s/setuptools/setuptools-1.4.2.tar.gz
     tar -xf setuptools-1.4.2.tar.gz 
     sudo python setuptools-1.4.2/setup.py install
     wget https://raw.githubusercontent.com/pypa/pip/master/contrib/get-pip.py
     sudo python get-pip.py
     sudo pip install virtualenv
+-->
+    sudo apt-get update
+    sudo apt-get install -y build-essential libssl-dev libffi-dev python-dev python-pip python-virtualenv git
 
     # Then follow setup instructions above    
 
