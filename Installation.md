@@ -81,11 +81,13 @@ Then run these commands in the shell:
     sudo python get-pip.py
     sudo pip install virtualenv
 -->
+Note: Use Ubuntu 16.04 instead of 14.04, because Python 2.7.9 is not officially supported on 14.04, which leads to InsecurePlatformWarnings and headaches with SSL/TLS.
+
     sudo apt-get update
     sudo apt-get install -y build-essential libssl-dev libffi-dev libmysqlclient-dev python-dev git
     wget https://bootstrap.pypa.io/get-pip.py
-    sudo python get-pip.py
-    sudo pip install virtualenv
+    sudo -H python get-pip.py
+    sudo -H pip install virtualenv
 
     # Then follow setup instructions above    
 
