@@ -82,7 +82,7 @@ Then run these commands in the shell:
     sudo pip install virtualenv
 -->
     sudo apt-get update
-    sudo apt-get install -y build-essential libssl-dev libffi-dev python-dev python-pip python-virtualenv git
+    sudo apt-get install -y build-essential libssl-dev libffi-dev libmysqlclient-dev python-dev python-pip python-virtualenv git
 
     # Then follow setup instructions above    
 
