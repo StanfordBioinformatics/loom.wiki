@@ -5,7 +5,7 @@ For developers, it can be difficult to debug Loom when running in a Docker conta
 
 You can follow the steps below to run the Loom server locally outside of Docker. 
 
-# Running the Loom outside of Docker
+# Instructions
 
 * Install the MySQL server. Create a database for Loom to use.
 * Set the environment variables LOOM_MYSQL_USER, LOOM_MYSQL_HOST, LOOM_MYSQL_PASSWORD, LOOM_MYSQL_DATABASE
