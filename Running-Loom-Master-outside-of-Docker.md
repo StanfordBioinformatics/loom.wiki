@@ -11,6 +11,7 @@ You can follow the steps below to run the Loom server locally outside of Docker.
 * Set the environment variables LOOM_MYSQL_USER, LOOM_MYSQL_HOST, LOOM_MYSQL_PASSWORD, LOOM_MYSQL_DATABASE
 * export LOOM_MASTER_ALLOWED_HOSTS=['*']
 * export TEST_DISABLE_TASK_DELAY=true # This runs tasks on the main thread instead of celery
-* cd to loom/loomengine/master
-* run ./manage.py runserver # This should start the server on http://127.0.0.1:8000
+* cd loom/loomengine/master
+* ./manage.py migrate # Create or migrate database tables
+* ./manage.py runserver # This should start the server on http://127.0.0.1:8000
 * In a separate terminal, connect the client with the command "loom server connect http://127.0.0.1:8000"
