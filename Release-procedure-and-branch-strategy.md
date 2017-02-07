@@ -16,6 +16,8 @@ Loom typically issues a release every 2 weeks. To create a new release:
 1. Create a release branch "x.y.z-prerelease", where x.y.z represents the new release version number. For minor backward-compatible changes, increment y. For non-backward-compatible changes, increment x. For patches, increment z.
 2. Increment the version, update release notes, and commit changes to the release branch
 3. Perform non-functional tests
-4. Release by tagging the final commit on the prerelease branch with the release version number (e.g. 0.5.3). This will also cause a corresponding Docker image to be built and published on Dockerhub.
-5. If this release is the highest available version, merge it into Master. (Skip this step if this was a patch release on an older version.)
-6. If there were useful changes on the release branch, merge these back into development. 
+4. Verify that documentation is up to date
+5. Release by tagging the final commit on the prerelease branch with the release version number (e.g. 0.5.3). This will also cause a corresponding Docker image to be built and published on Dockerhub.
+6. Verify that documentation was published to [loom.readthedocs.io](loom.readthedocs.io).
+7. If this release is the highest available version, merge it into Master. (Skip this step if this was a patch release on an older version.)
+8. If there were useful changes on the release branch, merge these back into development. 
