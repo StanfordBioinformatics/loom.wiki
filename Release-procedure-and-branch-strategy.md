@@ -14,7 +14,7 @@ Loom uses the [semantic versioning](http://semver.org/) standard for release ver
 Loom typically issues a release every 2 weeks. To create a new release:
 
 1. Create a release branch "x.y.z-prerelease", where x.y.z represents the new release version number. For minor backward-compatible changes, increment y. For non-backward-compatible changes, increment x. For patches, increment z.
-2. Increment the version, update release notes, and commit changes to the release branch
+2. Increment the version in "doc/conf.py" and "loomengine/VERSION", update release notes in "doc/releasenotes.rst", and commit changes to the release branch
 3. Perform non-functional tests
 4. Verify that documentation is up to date
 5. Release by tagging the final commit on the prerelease branch with the release version number (e.g. 0.5.3). This will also cause a corresponding Docker image to be built and published on Dockerhub.
