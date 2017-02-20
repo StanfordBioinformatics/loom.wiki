@@ -9,7 +9,6 @@ You can follow the steps below to run the Loom server locally outside of Docker.
 
 * Install the MySQL server. Create a database for Loom to use.
 * Set the environment variables LOOM_MYSQL_USER, LOOM_MYSQL_HOST, LOOM_MYSQL_PASSWORD, LOOM_MYSQL_DATABASE
-* export LOOM_MASTER_ALLOWED_HOSTS=['*']
 * export TEST_DISABLE_TASK_DELAY=true # This runs tasks on the main thread instead of celery
 * export LOOM_DEBUG=true # This allows static files to be served, and returns error messages with responses
 * cd loom/loomengine/master
