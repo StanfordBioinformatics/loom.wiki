@@ -1,7 +1,7 @@
 # Release procedure
 Loom typically issues a release about every 2 weeks. To create a new release:
 
-1. Choose the new release version number x.y.z according to the [semantic versioning](http://semver.org/) standard. (For backward-compatible changes to API, increment x. For backward-compatible changes, increment y. For patches, increment z.)
+1. Choose the new release version number x.y.z according to the [semantic versioning](http://semver.org/) standard. (Prior to 1.0.0, for backward-incompatible changes increment y. For backward-compatible changes or patches increment z. After 1.0.0, for backward-incompatible changes to API, increment x. For backward-compatible changes, increment y. For patches, increment z.)
 1. Create a release branch "x.y.z-prerelease". Typically you will branch from the tip of the development branch, but you should branch from an old release if you are creating a patch for that release.
 1. Increment the version in "doc/conf.py"
 1. Increment the version in "loomengine/VERSION" 
