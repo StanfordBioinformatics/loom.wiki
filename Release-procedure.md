@@ -1,30 +1,34 @@
 # Release procedure
 Loom typically issues a release every 2 weeks. To create a new release:
 
-1. Designate the new release version number x.y.z according to the [semantic versioning](http://semver.org/) standard. (For backward-compatible changes to API, increment x. For backward-compatible changes, increment y. For patches, increment z.)
-1. Create a release branch "x.y.z-prerelease",  Typically you will branch from the tip of the development branch, but you should branch from an old release if you are creating a patch for that release.
-1. Increment the version in "doc/conf.py" and "loomengine/VERSION", update release notes in "doc/releasenotes.rst", and commit changes to the release branch.
+1. Choose the new release version number x.y.z according to the [semantic versioning](http://semver.org/) standard. (For backward-compatible changes to API, increment x. For backward-compatible changes, increment y. For patches, increment z.)
+1. Create a release branch "x.y.z-prerelease". Typically you will branch from the tip of the development branch, but you should branch from an old release if you are creating a patch for that release.
+1. Increment the version in "doc/conf.py"
+1. Increment the version in "loomengine/VERSION" 
+1. Update release notes in "doc/releasenotes.rst"
+1. Increment the "LOOM_DOCKER_IMAGE" setting to the new version in default settings files "loomengine/client/settings/gcloud.conf" and "loomengine/client/settings/local.conf".
 1. Ensure that documentation is up to date.
-1. Perform all non-functional tests and verify passing.
-1. If testing reveals problems, submit changes and repeat tests.
-1. Update the docker tag in all versions of stock settings to the release version number. (This docker image won't exist until after you create the release.)
+1. Run unit tests.
+1. Commit and push to prerelease branch.
+1. Launch and run a workflow in local and google cloud. (The default docker image won't exist until after you create the release, so you must use "-e LOOM_DOCKER_IMAGE=loomengine/loom:{x.y.z}")
+1. If testing reveals problems, submit changes to the prerelease and repeat tests.
 1. Once a release is created, it must not be changed, so be sure that you are ready before proceeding! 
 
-## If this is the highest available release version:
+## If this is the highest available release version (usually True):
 
-1. Merge the prerelease branch into master. 
+1. Merge the prerelease branch into master. (This should be a fast-forward merge! Otherwise you need to repeat tests before tagging the release.)
 1. Make an annotated tag on the final commit on the master branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
 1. Push the tagged commit: "git push origin master --tags"
 1. Verify that the release shows up in [github](https://github.com/StanfordBioinformatics/loom/releases).
 1. Verify a corresponding Docker image is built and published on [Dockerhub](https://hub.docker.com/r/loomengine/loom/tags/).
 1. Verify that documentation was published to [readthedocs](https://readthedocs.org/projects/loom/versions/).
-1. Merge master into development branch. (In this merge, you should keep the "development" docker image tag in the default settings rather than the release tag.)
+1. Merge master into development branch. (This might not be fast-forward, if anything was merged into development since you created the release branch. That is ok.)
 
-## If this is NOT the highest available version but a patch release on an older version
+## If this is NOT the highest available version but a patch release on an older version (rarely True)
 
 1. Make an annotated tag on the final commit on the prerelease branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
 1. Push the tagged commit: "git push origin master --tags"
 1. Verify that the release shows up in [github](https://github.com/StanfordBioinformatics/loom/releases).
 1. Verify a corresponding Docker image is built and published on [Dockerhub](https://hub.docker.com/r/loomengine/loom/tags/).
 1. Verify that documentation was published to [readthedocs](https://readthedocs.org/projects/loom/versions/).
-1. In order to capture useful bugfixes and release notes, merge the prerelease branch into development branch. (In this merge, you should keep the "development" docker image tag in the default settings rather than the release tag.)
+1. In order to capture useful bugfixes and release notes, merge the prerelease branch into the development branch.
