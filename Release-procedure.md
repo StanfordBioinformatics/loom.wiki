@@ -11,7 +11,7 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Run unit tests.
 1. Commit and push to prerelease branch.
 1. Launch and run a workflow in local and google cloud. (The default docker image won't exist until after you create the release, so you must use "-e LOOM_DOCKER_IMAGE=loomengine/loom:{x.y.z}")
-1. If testing reveals problems, submit changes to the prerelease and repeat tests.
+1. If testing reveals problems, submit changes to the prerelease branch and repeat tests.
 1. Once a release is created, it must not be changed, so be sure that you are ready before proceeding! 
 
 ## If this is the highest available release version (usually True):
