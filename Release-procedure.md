@@ -9,9 +9,11 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Increment the "LOOM_DOCKER_IMAGE" setting to the new version in default settings files "loomengine/client/settings/gcloud.conf" and "loomengine/client/settings/local.conf".
 1. Ensure that documentation is up to date.
 1. Run unit tests with "loom test unit".
-1. Commit and push to prerelease branch.
-1. Launch and run a workflow in local and google cloud. (The default docker image won't exist until after you create the release, so you must use "-e LOOM_DOCKER_IMAGE=loomengine/loom:{x.y.z}-prerelease")
-1. If testing reveals problems, submit changes to the prerelease branch and repeat tests.
+1. Commit.
+1. Tag the commit as "{x.y.z}-prerelease-rc1"
+1. Push to prerelease branch with "--tags".
+1. Run integration tests: Give the tag to the testing team. Launch and run a workflow in local and google cloud. (The default docker image won't exist until after you create the release, so you must use "-e LOOM_DOCKER_IMAGE=loomengine/loom:{x.y.z}-prerelease-rc1")
+1. If testing reveals problems, submit changes to the prerelease branch, tag with a new "-rc{#}", and repeat tests.
 1. Once a release is created, it must not be changed, so be sure that you are ready before proceeding! 
 
 ## If this is the highest available release version (usually True):
