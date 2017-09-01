@@ -6,7 +6,6 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Increment the version in "doc/conf.py"
 1. Increment the version in "loomengine/VERSION" 
 1. Update release notes in "doc/releasenotes.rst"
-1. Increment the "LOOM_DOCKER_IMAGE" setting to the new version in default settings files "loomengine/client/settings/gcloud.conf" and "loomengine/client/settings/local.conf".
 1. Ensure that documentation is up to date.
 1. Run unit tests with "loom test unit".
 1. Commit.
