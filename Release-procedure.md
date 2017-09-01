@@ -20,7 +20,7 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 
 1. Merge the prerelease branch into master. (This should be a fast-forward merge! Otherwise you need to repeat tests before tagging the release.)
 1. Make an annotated tag on the final commit on the master branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
-1. Push the tagged commit: "git push origin {{prerelease branch}} --tags"
+1. Push the tagged commit: "git push origin master --tags"
 1. Verify that the release shows up in [github](https://github.com/StanfordBioinformatics/loom/releases).
 1. Verify a corresponding Docker image is built and published on [Dockerhub](https://hub.docker.com/r/loomengine/loom/tags/).
 1. Verify that documentation was published to [readthedocs](https://readthedocs.org/projects/loom/versions/).
