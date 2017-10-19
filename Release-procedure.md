@@ -12,7 +12,7 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Tag the commit as "{x.y.z}rc1", e.g. 0.5.3rc1
 1. Push to prerelease branch with "--tags".
 1. Build packages with build-tools/build_loom_packages.sh
-1. Upload to PyPi with build-tools/pypi-upload.sh
+1. Upload to PyPi with build-tools/pypi-upload.sh. (Prerequisites: Get [PyPi access](https://github.com/StanfordBioinformatics/loom/wiki/Python-Package-Index-access), and run "pip install -r build-tools/requirements-dev.pip")
 1. Run integration tests: Give the tag to the testing team. Launch and run a workflow in local and google cloud.
 1. If testing reveals problems, submit changes to the prerelease branch, tag with a new "rc{#}", and repeat tests.
 1. Once a release is created, it cannot not be changed (PyPi won't let you), so be sure that you are ready before proceeding!
