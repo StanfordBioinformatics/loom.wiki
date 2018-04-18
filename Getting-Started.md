@@ -7,8 +7,6 @@ Here we describe the simplest kind of setup for Loom. You will have:
 * A command line client that you can use to control Loom from the terminal
 * The ability to run tasks in your pipelines as local processes on your desktop
 
-Moving your analysis to the cloud isn't much more work, and you can find those details on the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
-
 # Installation
 
 Here we give a very brief guide of the installation process for local, private use. For other types of configuration, see the [installation](https://github.com/StanfordBioinformatics/loom/wiki/Installation) page.
