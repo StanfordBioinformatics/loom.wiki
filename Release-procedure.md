@@ -8,7 +8,7 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Ensure that documentation is up to date
 1. Tag the commit as "{x.y.z}rc1", e.g. "0.5.3rc1". Creating a tag will cause Jenkins to create a release and deploy to PyPi. PyPi will not allow you to upload the same version twice, so always use rc prerelease versions until you are ready for an official release. Start "rc1", and increment the rc number with each new prerelease. 
 1. Push to the prerelease branch with "--tags".
-1. Jenkins should automatically build packages, run smoke tests, upload the release candidate to PyPi, deploy from PyPi, and run integration tests on the Loom server deployed from PyPi.
+1. Jenkins (jenkins.loomengine.org) should automatically build packages, run smoke tests, upload the release candidate to PyPi, deploy from PyPi, and run integration tests on the Loom server deployed from PyPi.
 1. If testing reveals problems, increment the version rc#, submit changes to the prerelease branch, tag with a new rc#, and repeat as needed.
 1. Once a release is created, it cannot not be changed (PyPi won't let you), so be sure that you are ready before proceeding!
 1. Make an annotated tag on the final commit on the master branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
