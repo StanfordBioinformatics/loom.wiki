@@ -13,10 +13,10 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Once a release is created, it cannot not be changed (PyPi won't let you), so be sure that you are ready before proceeding!
 1. Make an annotated tag on the final commit on the master branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
 1. Push the tagged commit to the release branch.
-1. Merge the release branch back into development.
-1. If this is the highest release version, such that merging into "master" branch is a fast-forward, merge the release branch into master.
+1. Merge the release branch back into "development" branch to capture release notes and any other useful changes.
+1. If this is the highest release version, merge "development" branch back into "master".
 1. Verify release artifacts
 * Tag created in https://github.com/StanfordBioinformatics/loom
-* Documentation published to https://readthedocs.org/projects/loom/
+* Documentation with the correct version published to https://readthedocs.org/projects/loom/
 * Tagged docker image published to https://hub.docker.com/r/loomengine/loom/
 * Four packages published to PyPi: loomengine, loomengine_utils, loomengine_server, and loomengine_worker
