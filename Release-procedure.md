@@ -14,7 +14,7 @@ Loom typically issues a release about every 2 weeks. To create a new release:
 1. Make an annotated tag on the final commit on the master branch, with the message "Release {your version}", e.g. git tag -a 0.5.3 -m 'Release 0.5.3'
 1. Push the tagged commit to the release branch.
 1. Merge the release branch back into "development" branch to capture release notes and any other useful changes.
-1. If this is the highest release version, merge "development" branch back into "master".
+1. If this is the highest release version, merge release branch back into "master".
 1. Verify release artifacts
 * Tag created in https://github.com/StanfordBioinformatics/loom
 * Documentation with the correct version published to https://readthedocs.org/projects/loom/
