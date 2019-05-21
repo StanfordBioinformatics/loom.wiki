@@ -1,7 +1,5 @@
 # Release procedure
-Loom typically issues a release about every 2 weeks. To create a new release:
 
-## Creating a release
 1. Choose the new release version number x.y.z according to the [semantic versioning](http://semver.org/) standard. (Prior to 1.0.0, for backward-incompatible changes increment y. For backward-compatible changes or patches increment z. After 1.0.0, for backward-incompatible changes to API, increment x. For backward-compatible changes, increment y. For patches, increment z.)
 1. Create a release branch "prerelease-x.y.z". Typically you will branch from the tip of the master branch, but you should branch from an old release if you are creating a patch for a release that has diverged from master.
 1. Update release notes in "doc/releasenotes.rst"
